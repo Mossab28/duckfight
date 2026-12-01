@@ -1,4 +1,4 @@
-"""Paired tournament series for Claude's frozen PPO against the three shipped ONNXs."""
+"""Paired tournament series for a frozen candidate against the three shipped ONNXs."""
 
 import argparse
 import hashlib
@@ -7,6 +7,7 @@ import subprocess
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
+from functools import partial
 from itertools import product
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -34,13 +35,9 @@ RULES = Rules(
     max_rounds=5,
 )
 SEEDS = (781, 782, 783, 784)
-CANDIDATE = PROJECT_ROOT / "ppo/candidates/ppo-v3-ck1.onnx"
-POLICIES = {
-    "ppo-v3-ck1": (
-        CANDIDATE,
-        "file",
-        "172d7e5ef7cfd88e396cfc6d1bf1d11e339f2c74cc24703dbc79fa8e38e683f2",
-    ),
+DEFAULT_CANDIDATE = PROJECT_ROOT / "ppo/candidates/ppo-v3-ck1.onnx"
+DEFAULT_SHA256 = "172d7e5ef7cfd88e396cfc6d1bf1d11e339f2c74cc24703dbc79fa8e38e683f2"
+OPPONENTS = {
     "alpha-pressure": (
         KIT / "src/duckfight/assets/baselines/alpha_walking.onnx",
         "pressure",
@@ -57,22 +54,21 @@ POLICIES = {
         "3e5bbe562c54a2a191c090f9e5af6ee816cce5b3f291d261777ae994f9e38733",
     ),
 }
-OPPONENTS = tuple(name for name in POLICIES if name != CANDIDATE.stem)
 
 
-def play(opponent, candidate_side, seed, rules):
-    entrants = [CANDIDATE.stem, opponent]
+def play(opponent, candidate_side, seed, rules, candidate, policies):
+    entrants = [candidate, opponent]
     if candidate_side == 1:
         entrants.reverse()
     specs = tuple(
-        PolicySpec(str(POLICIES[key][0]), POLICIES[key][1]) for key in entrants
+        PolicySpec(str(policies[key][0]), policies[key][1]) for key in entrants
     )
     with TemporaryDirectory() as temp:
         report = play_match(robot_directory(), specs, rules, seed, Path(temp) / "match")
     if report["status"] not in ("draw", "finished"):
         raise RuntimeError(f"Unexpected match status: {report['status']}")
     for key, policy in zip(entrants, report["policies"], strict=True):
-        if policy["sha256"] != POLICIES[key][2]:
+        if policy["sha256"] != policies[key][2]:
             raise RuntimeError(f"Unexpected policy digest: {key}")
     rounds = []
     for item in report["rounds"]:
@@ -112,30 +108,43 @@ def play(opponent, candidate_side, seed, rules):
     }, shared
 
 
-def run_series(job):
+def run_series(job, *, candidate, policies):
     opponent, seed, side = job
-    series, runtime = play(opponent, side, seed, RULES)
+    series, runtime = play(opponent, side, seed, RULES, candidate, policies)
     tiebreak = None
     if series["winner"] is None:
         tiebreak_rules = replace(RULES, max_rounds=1, wins_to_take_match=1)
         tiebreak, tiebreak_runtime = play(
-            opponent, 1 - side, round_seed(seed, 5), tiebreak_rules
+            opponent, 1 - side, round_seed(seed, 5), tiebreak_rules, candidate, policies
         )
         if tiebreak_runtime != runtime:
             raise RuntimeError("Runner changed between series and tiebreak")
     return {"opponent": opponent, "series": series, "tiebreak": tiebreak}, runtime
 
 
-def verdict(winner, opponent):
-    return {None: "draw", CANDIDATE.stem: "win", opponent: "loss"}[winner]
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--candidate", type=Path, default=DEFAULT_CANDIDATE)
+    parser.add_argument(
+        "--candidate-sha256", help="Expected digest for an alternate candidate"
+    )
+    parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new report path")
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
+    candidate_path = args.candidate.resolve()
+    candidate = candidate_path.stem
+    if candidate in OPPONENTS:
+        parser.error("Candidate name collides with an opponent")
+    digest = hashlib.sha256(candidate_path.read_bytes()).hexdigest()
+    if candidate_path == DEFAULT_CANDIDATE.resolve() and digest != DEFAULT_SHA256:
+        parser.error("Default PPO candidate hash changed")
+    if args.candidate_sha256 and digest != args.candidate_sha256:
+        parser.error("Candidate hash differs from --candidate-sha256")
+    policies = {candidate: (candidate_path, "file", digest), **OPPONENTS}
     implementation = [
         "config.py",
         "scene.py",
@@ -146,24 +155,26 @@ def main():
         "vendor/actuator.py",
     ]
     sources = [f"src/duckfight/{name}" for name in implementation]
-    sources += [POLICIES[name][0].relative_to(KIT).as_posix() for name in OPPONENTS]
+    sources += [path.relative_to(KIT).as_posix() for path, _, _ in OPPONENTS.values()]
     for name in sources:
         official = subprocess.check_output(
             ["git", "-C", str(KIT), "show", f"{REVISION}:{name}"]
         )
         if official != (KIT / name).read_bytes():
             raise RuntimeError(f"{name} differs from upstream commit")
-    for name, (path, _, expected) in POLICIES.items():
+    for name, (path, _, expected) in policies.items():
         if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             raise RuntimeError(f"Unexpected policy digest: {name}")
-    with ProcessPoolExecutor(max_workers=2) as pool:
-        results = list(pool.map(run_series, product(OPPONENTS, SEEDS, (0, 1))))
+    with ProcessPoolExecutor(max_workers=args.jobs) as pool:
+        run = partial(run_series, candidate=candidate, policies=policies)
+        results = list(pool.map(run, product(OPPONENTS, SEEDS, (0, 1))))
     runtime = results[0][1]
     if any(other != runtime for _, other in results):
         raise RuntimeError("Runner changed across matches")
     rows = [row for row, _ in results]
     totals = {}
     for name in OPPONENTS:
+        outcomes = {None: "draw", candidate: "win", name: "loss"}
         counts = {
             stage: Counter(win=0, loss=0, draw=0)
             for stage in (
@@ -174,13 +185,11 @@ def main():
         }
         for row in (item for item in rows if item["opponent"] == name):
             series = row["series"]
-            counts["series_before_tiebreak"][verdict(series["winner"], name)] += 1
+            counts["series_before_tiebreak"][outcomes[series["winner"]]] += 1
             last_match = row["tiebreak"] or series
-            counts["after_extra_bout_before_coin"][
-                verdict(last_match["winner"], name)
-            ] += 1
+            counts["after_extra_bout_before_coin"][outcomes[last_match["winner"]]] += 1
             counts["regulation_bouts"].update(
-                verdict(item["winner"], name) for item in series["rounds"]
+                outcomes[item["winner"]] for item in series["rounds"]
             )
         totals[name] = counts
     report = {
@@ -193,7 +202,7 @@ def main():
         "as the new single-match seed. No coin is tossed.",
         "policies": {
             key: {"file": val[0].name, "strategy": val[1], "sha256": val[2]}
-            for key, val in POLICIES.items()
+            for key, val in policies.items()
         },
         "runtime": runtime,
         "totals": totals,

@@ -25,6 +25,54 @@ donne 7 / 3 / 6, l'exemple du hackathon 4 / 1 / 11 et le pilote CPU publié
 10 / 3 / 3. Chaque triplet indique victoires, défaites et nuls du PPO. Les
 conditions de départ sont identiques pour les trois candidats mesurés.
 
+### Résultats en séries au format tournoi
+
+Le PPO de Claude a affronté chaque adversaire sur quatre nouvelles seeds
+(781–784), deux fois par seed en inversant le côté de départ. Le règlement
+prévoit une manche supplémentaire si la série reste indécise, puis un
+tirage à pile ou face en cas de nouvelle égalité. Les séries ci-dessous
+s'arrêtent avant ce tirage. Pour reproduire la manche supplémentaire, le
+banc inverse le côté de départ et dérive sa seed avec `round_seed(seed, 5)`.
+
+| Adversaire du dépôt | Avant la manche de départage, V / D / N | Après la manche de départage, V / D / N |
+|---|---:|---:|
+| Alpha / Pressure | 6 / 0 / 2 | 6 / 1 / 1 |
+| Velstand / Counter | 8 / 0 / 0 | 8 / 0 / 0 |
+| Rookie Starter | 7 / 0 / 1 | 7 / 0 / 1 |
+| **Total des séries** | **21 / 0 / 3** | **21 / 1 / 2** |
+
+Il y a eu 69 manches en série et 3 manches de départage, avec 48 sorties
+et 24 nuls au temps. Les 72 manches ont été arbitrées sans faute.
+[Résultats et déroulé des 24 séries](results/upstream-series/ppo-v3-ck1.json)
+
+### Poussée prolongée contre Alpha
+
+La variante `ppo-drive` pousse davantage lorsque le duck est stable, dispose
+de plus de 13 cm de marge et a son adversaire devant à moins de 27 cm. Sur
+les seeds de développement 751–754, elle passe de 1 à 3 victoires contre
+Alpha/Pressure, avec zéro défaite dans les deux cas. La comparaison suivante
+utilise les nouvelles seeds 761–768 et les deux côtés.
+
+| Adversaire | PPO v3-ck1 · V / D / N | PPO avec poussée · V / D / N |
+|---|---:|---:|
+| Alpha / Pressure | 7 / 4 / 5 | 7 / 2 / 7 |
+| Velstand / Counter | 15 / 1 / 0 | 8 / 0 / 8 |
+| Rookie Starter | 11 / 1 / 4 | 7 / 3 / 6 |
+| **Total des manches** | **33 / 6 / 9** | **22 / 5 / 21** |
+
+Le PPO d'origine reste le choix pour gagner. La poussée réduit les défaites
+contre Alpha sur ce lot, avec autant de victoires. Elle gagne onze manches
+de moins au total face aux trois adversaires.
+[PPO de référence](results/upstream/ppo-confirmation.json) · [Poussée prolongée](results/upstream/drive-confirmation.json)
+
+Une deuxième variante, [interception](results/upstream-attack/attack-intercept.onnx),
+vise la position projetée de son adversaire. À 0,5 m face aux trois ONNX,
+elle obtient 32 / 3 / 13 sur 721–728, puis 28 / 8 / 12 sur 761–768.
+Le PPO obtient respectivement 28 / 3 / 17 et 33 / 6 / 9. Dans le grand ring
+de pratique, les 48 combats du PPO sur 721–728 sont nuls. L'interception y
+gagne une manche contre Alpha et une contre Velstand, et en perd deux contre
+Rookie. [Premier lot et grand ring](results/upstream/intercept-confirmation.json) · [Second lot](results/upstream/intercept-small-confirmation.json)
+
 ```bash
 python meta_policy/upstream_league.py --candidate ppo/candidates/ppo-v3-ck1.onnx \
   --seeds 721 722 723 724 725 726 727 728 --output /tmp/duels-upstream.json

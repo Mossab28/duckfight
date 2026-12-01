@@ -1,0 +1,1272 @@
+{
+  "upstream_commit": "14c08608d6d3b361f910a9c4388375c18cce85f6",
+  "event_rules_hash": "da636918ed1b33288e63d2d33f0488e83bdaa55862566eb3190c9762185b138e",
+  "event_rules_url": "https://duckfight.club/api/club/public/events",
+  "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0,
+    "wins_to_take_match": 2,
+    "max_rounds": 5
+  },
+  "series_seeds": [
+    781,
+    782,
+    783,
+    784
+  ],
+  "tiebreak": "For a drawn series, reverse starting sides and use round_seed(series_seed, 5) as the new single-match seed. No coin is tossed.",
+  "policies": {
+    "attack-intercept": {
+      "file": "attack-intercept.onnx",
+      "strategy": "file",
+      "sha256": "7d42ac7acee362272e5a70a73e361e48eb85ea22ddf72e51d3da57b452c11660"
+    },
+    "alpha-pressure": {
+      "file": "alpha_walking.onnx",
+      "strategy": "pressure",
+      "sha256": "e36332d383997d51401897734cd3e79cf5038406feddb18b4d57ecfb141daa6c"
+    },
+    "velstand-counter": {
+      "file": "velstand.onnx",
+      "strategy": "counter",
+      "sha256": "ce894d30b3343036d499bfac1102bdaa58d59a21c1b58401ecb70fb6a2f63e0a"
+    },
+    "rookie-starter": {
+      "file": "rookie-starter.onnx",
+      "strategy": "file",
+      "sha256": "3e5bbe562c54a2a191c090f9e5af6ee816cce5b3f291d261777ae994f9e38733"
+    }
+  },
+  "runtime": {
+    "version": "0.2.0",
+    "engine": "sumo-1",
+    "runtime": {
+      "python": "3.12.16",
+      "system": "Linux",
+      "machine": "x86_64",
+      "mujoco": "3.10.0",
+      "onnxruntime": "1.24.4",
+      "numpy": "2.4.1"
+    },
+    "model_sha256": "84b98efe85b2a4d85d03e7695a55f9707eeb59bf731786078a5647711a50ac61",
+    "implementation_sha256": "4a506380eaebe9faadf0979b83494f97ee01fce7acb7c65cb600c85ab9588d94"
+  },
+  "totals": {
+    "alpha-pressure": {
+      "series_before_tiebreak": {
+        "win": 6,
+        "loss": 0,
+        "draw": 2
+      },
+      "after_extra_bout_before_coin": {
+        "win": 7,
+        "loss": 0,
+        "draw": 1
+      },
+      "regulation_bouts": {
+        "win": 14,
+        "loss": 3,
+        "draw": 13
+      }
+    },
+    "velstand-counter": {
+      "series_before_tiebreak": {
+        "win": 8,
+        "loss": 0,
+        "draw": 0
+      },
+      "after_extra_bout_before_coin": {
+        "win": 8,
+        "loss": 0,
+        "draw": 0
+      },
+      "regulation_bouts": {
+        "win": 16,
+        "loss": 1,
+        "draw": 1
+      }
+    },
+    "rookie-starter": {
+      "series_before_tiebreak": {
+        "win": 7,
+        "loss": 0,
+        "draw": 1
+      },
+      "after_extra_bout_before_coin": {
+        "win": 8,
+        "loss": 0,
+        "draw": 0
+      },
+      "regulation_bouts": {
+        "win": 15,
+        "loss": 2,
+        "draw": 9
+      }
+    }
+  },
+  "matches": [
+    {
+      "opponent": "alpha-pressure",
+      "series": {
+        "match_seed": 781,
+        "candidate_starting_side": "A",
+        "winner": null,
+        "score_candidate_opponent": [
+          1,
+          0
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 2405344095,
+            "candidate_side": "A",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.8950000000000005,
+            "contact_s": 4.28
+          },
+          {
+            "number": 2,
+            "seed": 3131526142,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 8.52,
+            "first_contact_s": 0.9100000000000005,
+            "contact_s": 2.49
+          },
+          {
+            "number": 3,
+            "seed": 3474368938,
+            "candidate_side": "A",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.8950000000000005,
+            "contact_s": 27.060000000000002
+          },
+          {
+            "number": 4,
+            "seed": 400984799,
+            "candidate_side": "B",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.9000000000000005,
+            "contact_s": 26.785
+          },
+          {
+            "number": 5,
+            "seed": 1843065301,
+            "candidate_side": "A",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.9150000000000005,
+            "contact_s": 27.05
+          }
+        ]
+      },
+      "tiebreak": {
+        "match_seed": 512151824,
+        "candidate_starting_side": "B",
+        "winner": null,
+        "score_candidate_opponent": [
+          0,
+          0
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 39411763,
+            "candidate_side": "B",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.9150000000000005,
+            "contact_s": 24.025000000000002
+          }
+        ]
+      }
+    },
+    {
+      "opponent": "alpha-pressure",
+      "series": {
+        "match_seed": 781,
+        "candidate_starting_side": "B",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          2,
+          0
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 2405344095,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 24.18,
+            "first_contact_s": 0.8900000000000005,
+            "contact_s": 6.23
+          },
+          {
+            "number": 2,
+            "seed": 3131526142,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 11.83,
+            "first_contact_s": 0.9200000000000005,
+            "contact_s": 6.615
+          }
+        ]
+      },
+      "tiebreak": null
+    },
+    {
+      "opponent": "alpha-pressure",
+      "series": {
+        "match_seed": 782,
+        "candidate_starting_side": "A",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          2,
+          0
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 3596876048,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 11.305,
+            "first_contact_s": 0.9000000000000005,
+            "contact_s": 2.34
+          },
+          {
+            "number": 2,
+            "seed": 2655615155,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 25.335,
+            "first_contact_s": 0.9000000000000005,
+            "contact_s": 7.8500000000000005
+          }
+        ]
+      },
+      "tiebreak": null
+    },
+    {
+      "opponent": "alpha-pressure",
+      "series": {
+        "match_seed": 782,
+        "candidate_starting_side": "B",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          2,
+          1
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 3596876048,
+            "candidate_side": "B",
+            "winner": "alpha-pressure",
+            "reason": "ringout",
+            "elapsed_s": 14.73,
+            "first_contact_s": 0.9300000000000005,
+            "contact_s": 2.83
+          },
+          {
+            "number": 2,
+            "seed": 2655615155,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 9.82,
+            "first_contact_s": 0.9050000000000005,
+            "contact_s": 3.165
+          },
+          {
+            "number": 3,
+            "seed": 492336444,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 10.58,
+            "first_contact_s": 0.9100000000000005,
+            "contact_s": 2.505
+          }
+        ]
+      },
+      "tiebreak": null
+    },
+    {
+      "opponent": "alpha-pressure",
+      "series": {
+        "match_seed": 783,
+        "candidate_starting_side": "A",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          2,
+          0
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 1975983850,
+            "candidate_side": "A",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.9000000000000005,
+            "contact_s": 12.525
+          },
+          {
+            "number": 2,
+            "seed": 3810654480,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 10.81,
+            "first_contact_s": 0.8850000000000005,
+            "contact_s": 4.905
+          },
+          {
+            "number": 3,
+            "seed": 3680600581,
+            "candidate_side": "A",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.9050000000000005,
+            "contact_s": 26.650000000000002
+          },
+          {
+            "number": 4,
+            "seed": 126478786,
+            "candidate_side": "B",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.9000000000000005,
+            "contact_s": 27.725
+          },
+          {
+            "number": 5,
+            "seed": 2549350654,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 6.225,
+            "first_contact_s": 0.9250000000000005,
+            "contact_s": 1.84
+          }
+        ]
+      },
+      "tiebreak": null
+    },
+    {
+      "opponent": "alpha-pressure",
+      "series": {
+        "match_seed": 783,
+        "candidate_starting_side": "B",
+        "winner": null,
+        "score_candidate_opponent": [
+          1,
+          1
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 1975983850,
+            "candidate_side": "B",
+            "winner": "alpha-pressure",
+            "reason": "ringout",
+            "elapsed_s": 5.225,
+            "first_contact_s": 0.9050000000000005,
+            "contact_s": 1.605
+          },
+          {
+            "number": 2,
+            "seed": 3810654480,
+            "candidate_side": "A",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.8950000000000005,
+            "contact_s": 24.865000000000002
+          },
+          {
+            "number": 3,
+            "seed": 3680600581,
+            "candidate_side": "B",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.9100000000000005,
+            "contact_s": 9.015
+          },
+          {
+            "number": 4,
+            "seed": 126478786,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 17.705,
+            "first_contact_s": 0.9100000000000005,
+            "contact_s": 4.495
+          },
+          {
+            "number": 5,
+            "seed": 2549350654,
+            "candidate_side": "B",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.9050000000000005,
+            "contact_s": 26.09
+          }
+        ]
+      },
+      "tiebreak": {
+        "match_seed": 2368297382,
+        "candidate_starting_side": "A",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          1,
+          0
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 1343842841,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 11.335,
+            "first_contact_s": 0.9150000000000005,
+            "contact_s": 3.525
+          }
+        ]
+      }
+    },
+    {
+      "opponent": "alpha-pressure",
+      "series": {
+        "match_seed": 784,
+        "candidate_starting_side": "A",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          2,
+          0
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 821331142,
+            "candidate_side": "A",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.9000000000000005,
+            "contact_s": 8.415000000000001
+          },
+          {
+            "number": 2,
+            "seed": 2196863912,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 6.375,
+            "first_contact_s": 0.8900000000000005,
+            "contact_s": 1.83
+          },
+          {
+            "number": 3,
+            "seed": 1171448419,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 3.565,
+            "first_contact_s": 0.8950000000000005,
+            "contact_s": 0.885
+          }
+        ]
+      },
+      "tiebreak": null
+    },
+    {
+      "opponent": "alpha-pressure",
+      "series": {
+        "match_seed": 784,
+        "candidate_starting_side": "B",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          2,
+          1
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 821331142,
+            "candidate_side": "B",
+            "winner": "alpha-pressure",
+            "reason": "ringout",
+            "elapsed_s": 29.9,
+            "first_contact_s": 0.8950000000000005,
+            "contact_s": 26.560000000000002
+          },
+          {
+            "number": 2,
+            "seed": 2196863912,
+            "candidate_side": "A",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.8800000000000004,
+            "contact_s": 14.49
+          },
+          {
+            "number": 3,
+            "seed": 1171448419,
+            "candidate_side": "B",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.8950000000000005,
+            "contact_s": 2.755
+          },
+          {
+            "number": 4,
+            "seed": 3897363109,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 24.725,
+            "first_contact_s": 0.8950000000000005,
+            "contact_s": 8.075
+          },
+          {
+            "number": 5,
+            "seed": 2901495793,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 12.155,
+            "first_contact_s": 0.8900000000000005,
+            "contact_s": 2.88
+          }
+        ]
+      },
+      "tiebreak": null
+    },
+    {
+      "opponent": "velstand-counter",
+      "series": {
+        "match_seed": 781,
+        "candidate_starting_side": "A",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          2,
+          0
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 2405344095,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 8.785,
+            "first_contact_s": 1.0750000000000004,
+            "contact_s": 2.38
+          },
+          {
+            "number": 2,
+            "seed": 3131526142,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 9.01,
+            "first_contact_s": 1.0750000000000004,
+            "contact_s": 2.605
+          }
+        ]
+      },
+      "tiebreak": null
+    },
+    {
+      "opponent": "velstand-counter",
+      "series": {
+        "match_seed": 781,
+        "candidate_starting_side": "B",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          2,
+          0
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 2405344095,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 8.545,
+            "first_contact_s": 1.0750000000000004,
+            "contact_s": 2.035
+          },
+          {
+            "number": 2,
+            "seed": 3131526142,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 12.175,
+            "first_contact_s": 1.0500000000000005,
+            "contact_s": 4.0
+          }
+        ]
+      },
+      "tiebreak": null
+    },
+    {
+      "opponent": "velstand-counter",
+      "series": {
+        "match_seed": 782,
+        "candidate_starting_side": "A",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          2,
+          0
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 3596876048,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 22.2,
+            "first_contact_s": 1.0950000000000004,
+            "contact_s": 6.085
+          },
+          {
+            "number": 2,
+            "seed": 2655615155,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 12.65,
+            "first_contact_s": 1.0750000000000004,
+            "contact_s": 3.46
+          }
+        ]
+      },
+      "tiebreak": null
+    },
+    {
+      "opponent": "velstand-counter",
+      "series": {
+        "match_seed": 782,
+        "candidate_starting_side": "B",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          2,
+          1
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 3596876048,
+            "candidate_side": "B",
+            "winner": "velstand-counter",
+            "reason": "ringout",
+            "elapsed_s": 8.89,
+            "first_contact_s": 1.0750000000000004,
+            "contact_s": 2.335
+          },
+          {
+            "number": 2,
+            "seed": 2655615155,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 9.5,
+            "first_contact_s": 1.0550000000000004,
+            "contact_s": 2.59
+          },
+          {
+            "number": 3,
+            "seed": 492336444,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 12.76,
+            "first_contact_s": 1.0600000000000005,
+            "contact_s": 3.36
+          }
+        ]
+      },
+      "tiebreak": null
+    },
+    {
+      "opponent": "velstand-counter",
+      "series": {
+        "match_seed": 783,
+        "candidate_starting_side": "A",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          2,
+          0
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 1975983850,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 14.845,
+            "first_contact_s": 1.0850000000000004,
+            "contact_s": 3.755
+          },
+          {
+            "number": 2,
+            "seed": 3810654480,
+            "candidate_side": "B",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 1.0750000000000004,
+            "contact_s": 10.16
+          },
+          {
+            "number": 3,
+            "seed": 3680600581,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 10.16,
+            "first_contact_s": 1.0950000000000004,
+            "contact_s": 2.805
+          }
+        ]
+      },
+      "tiebreak": null
+    },
+    {
+      "opponent": "velstand-counter",
+      "series": {
+        "match_seed": 783,
+        "candidate_starting_side": "B",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          2,
+          0
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 1975983850,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 11.66,
+            "first_contact_s": 1.0650000000000004,
+            "contact_s": 3.2
+          },
+          {
+            "number": 2,
+            "seed": 3810654480,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 12.525,
+            "first_contact_s": 1.0750000000000004,
+            "contact_s": 3.49
+          }
+        ]
+      },
+      "tiebreak": null
+    },
+    {
+      "opponent": "velstand-counter",
+      "series": {
+        "match_seed": 784,
+        "candidate_starting_side": "A",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          2,
+          0
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 821331142,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 10.72,
+            "first_contact_s": 1.0950000000000004,
+            "contact_s": 3.025
+          },
+          {
+            "number": 2,
+            "seed": 2196863912,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 10.92,
+            "first_contact_s": 1.0800000000000005,
+            "contact_s": 3.02
+          }
+        ]
+      },
+      "tiebreak": null
+    },
+    {
+      "opponent": "velstand-counter",
+      "series": {
+        "match_seed": 784,
+        "candidate_starting_side": "B",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          2,
+          0
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 821331142,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 15.02,
+            "first_contact_s": 1.0600000000000005,
+            "contact_s": 4.12
+          },
+          {
+            "number": 2,
+            "seed": 2196863912,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 15.14,
+            "first_contact_s": 1.0800000000000005,
+            "contact_s": 4.115
+          }
+        ]
+      },
+      "tiebreak": null
+    },
+    {
+      "opponent": "rookie-starter",
+      "series": {
+        "match_seed": 781,
+        "candidate_starting_side": "A",
+        "winner": null,
+        "score_candidate_opponent": [
+          1,
+          1
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 2405344095,
+            "candidate_side": "A",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.8500000000000004,
+            "contact_s": 8.665000000000001
+          },
+          {
+            "number": 2,
+            "seed": 3131526142,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 21.91,
+            "first_contact_s": 0.8850000000000005,
+            "contact_s": 7.2
+          },
+          {
+            "number": 3,
+            "seed": 3474368938,
+            "candidate_side": "A",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.8650000000000004,
+            "contact_s": 26.775000000000002
+          },
+          {
+            "number": 4,
+            "seed": 400984799,
+            "candidate_side": "B",
+            "winner": "rookie-starter",
+            "reason": "ringout",
+            "elapsed_s": 9.94,
+            "first_contact_s": 0.8750000000000004,
+            "contact_s": 2.97
+          },
+          {
+            "number": 5,
+            "seed": 1843065301,
+            "candidate_side": "A",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.8800000000000004,
+            "contact_s": 21.395
+          }
+        ]
+      },
+      "tiebreak": {
+        "match_seed": 512151824,
+        "candidate_starting_side": "B",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          1,
+          0
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 39411763,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 14.1,
+            "first_contact_s": 0.8750000000000004,
+            "contact_s": 3.31
+          }
+        ]
+      }
+    },
+    {
+      "opponent": "rookie-starter",
+      "series": {
+        "match_seed": 781,
+        "candidate_starting_side": "B",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          2,
+          0
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 2405344095,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 8.285,
+            "first_contact_s": 0.8600000000000004,
+            "contact_s": 3.085
+          },
+          {
+            "number": 2,
+            "seed": 3131526142,
+            "candidate_side": "A",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.8900000000000005,
+            "contact_s": 6.015000000000001
+          },
+          {
+            "number": 3,
+            "seed": 3474368938,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 16.5,
+            "first_contact_s": 0.8650000000000004,
+            "contact_s": 4.085
+          }
+        ]
+      },
+      "tiebreak": null
+    },
+    {
+      "opponent": "rookie-starter",
+      "series": {
+        "match_seed": 782,
+        "candidate_starting_side": "A",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          2,
+          0
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 3596876048,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 5.585,
+            "first_contact_s": 0.8750000000000004,
+            "contact_s": 0.895
+          },
+          {
+            "number": 2,
+            "seed": 2655615155,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 7.245,
+            "first_contact_s": 0.8750000000000004,
+            "contact_s": 1.915
+          }
+        ]
+      },
+      "tiebreak": null
+    },
+    {
+      "opponent": "rookie-starter",
+      "series": {
+        "match_seed": 782,
+        "candidate_starting_side": "B",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          2,
+          0
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 3596876048,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 12.825,
+            "first_contact_s": 0.8900000000000005,
+            "contact_s": 3.315
+          },
+          {
+            "number": 2,
+            "seed": 2655615155,
+            "candidate_side": "A",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.8550000000000004,
+            "contact_s": 9.565
+          },
+          {
+            "number": 3,
+            "seed": 492336444,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 9.06,
+            "first_contact_s": 0.8800000000000004,
+            "contact_s": 2.73
+          }
+        ]
+      },
+      "tiebreak": null
+    },
+    {
+      "opponent": "rookie-starter",
+      "series": {
+        "match_seed": 783,
+        "candidate_starting_side": "A",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          2,
+          0
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 1975983850,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 6.12,
+            "first_contact_s": 0.8700000000000004,
+            "contact_s": 1.3800000000000001
+          },
+          {
+            "number": 2,
+            "seed": 3810654480,
+            "candidate_side": "B",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.8450000000000004,
+            "contact_s": 25.365000000000002
+          },
+          {
+            "number": 3,
+            "seed": 3680600581,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 5.85,
+            "first_contact_s": 0.8800000000000004,
+            "contact_s": 2.16
+          }
+        ]
+      },
+      "tiebreak": null
+    },
+    {
+      "opponent": "rookie-starter",
+      "series": {
+        "match_seed": 783,
+        "candidate_starting_side": "B",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          2,
+          1
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 1975983850,
+            "candidate_side": "B",
+            "winner": "rookie-starter",
+            "reason": "ringout",
+            "elapsed_s": 7.955,
+            "first_contact_s": 0.8700000000000004,
+            "contact_s": 3.25
+          },
+          {
+            "number": 2,
+            "seed": 3810654480,
+            "candidate_side": "A",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.8400000000000004,
+            "contact_s": 10.57
+          },
+          {
+            "number": 3,
+            "seed": 3680600581,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 28.155,
+            "first_contact_s": 0.8700000000000004,
+            "contact_s": 9.61
+          },
+          {
+            "number": 4,
+            "seed": 126478786,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 25.07,
+            "first_contact_s": 0.8700000000000004,
+            "contact_s": 8.02
+          }
+        ]
+      },
+      "tiebreak": null
+    },
+    {
+      "opponent": "rookie-starter",
+      "series": {
+        "match_seed": 784,
+        "candidate_starting_side": "A",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          2,
+          0
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 821331142,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 11.37,
+            "first_contact_s": 0.8600000000000004,
+            "contact_s": 3.185
+          },
+          {
+            "number": 2,
+            "seed": 2196863912,
+            "candidate_side": "B",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.8450000000000004,
+            "contact_s": 14.485
+          },
+          {
+            "number": 3,
+            "seed": 1171448419,
+            "candidate_side": "A",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 13.665,
+            "first_contact_s": 0.8600000000000004,
+            "contact_s": 3.19
+          }
+        ]
+      },
+      "tiebreak": null
+    },
+    {
+      "opponent": "rookie-starter",
+      "series": {
+        "match_seed": 784,
+        "candidate_starting_side": "B",
+        "winner": "attack-intercept",
+        "score_candidate_opponent": [
+          2,
+          0
+        ],
+        "rounds": [
+          {
+            "number": 1,
+            "seed": 821331142,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 14.045,
+            "first_contact_s": 0.8600000000000004,
+            "contact_s": 3.515
+          },
+          {
+            "number": 2,
+            "seed": 2196863912,
+            "candidate_side": "A",
+            "winner": null,
+            "reason": "timeout",
+            "elapsed_s": 30.0,
+            "first_contact_s": 0.8500000000000004,
+            "contact_s": 9.705
+          },
+          {
+            "number": 3,
+            "seed": 1171448419,
+            "candidate_side": "B",
+            "winner": "attack-intercept",
+            "reason": "ringout",
+            "elapsed_s": 8.895,
+            "first_contact_s": 0.8600000000000004,
+            "contact_s": 2.1750000000000003
+          }
+        ]
+      },
+      "tiebreak": null
+    }
+  ]
+}

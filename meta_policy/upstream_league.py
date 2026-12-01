@@ -5,7 +5,7 @@ import hashlib
 import json
 import subprocess
 import sys
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from itertools import product
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -133,7 +133,8 @@ def main():
             )
         )
     ).hexdigest()
-    with TemporaryDirectory() as temp:
+    args.output.parent.mkdir(exist_ok=True, parents=True)
+    with TemporaryDirectory(dir=args.output.parent, prefix=".upstream-") as temp:
         lineup = [
             entry
             for entry in opponents(Path(temp))
@@ -147,20 +148,49 @@ def main():
             (p, r, o, args.seeds)
             for p, r, o in product(args.candidate, args.radii, lineup)
         ]
-        with ProcessPoolExecutor(max_workers=args.jobs) as pool:
-            results = []
-            for entry in pool.map(play, jobs):
+        partial = args.output.with_suffix(".partial.jsonl")
+        # A long league should retain completed matches when one worker fails.
+        completed = []
+        if partial.is_file():
+            completed = [json.loads(line) for line in partial.read_text().splitlines()]
+
+        def verify(entry):
+            report = entry["report"]
+            if (
+                report["seeds"] != args.seeds
+                or report["rules"]["radius"] != entry["radius"]
+            ):
+                raise ValueError(f"Incompatible partial report {partial}")
+            if report["implementation_sha256"] != engine_hash:
+                raise ValueError(f"Evaluator differs from upstream {REVISION}")
+            if report["policies"][0]["sha256"] != candidate_hashes[entry["candidate"]]:
+                raise ValueError("Candidate changed during evaluation")
+            if report["policies"][1]["sha256"] != checked[entry["opponent"]]:
+                raise ValueError("Opponent changed during evaluation")
+
+        previous = {}
+        for entry in completed:
+            verify(entry)
+            previous[entry["candidate"], entry["radius"], entry["opponent"]] = entry
+        job_keys = [(p.stem, r, o[0]) for p, r, o, _ in jobs]
+        if not previous.keys() <= set(job_keys):
+            raise ValueError(f"Incompatible lineup in {partial}")
+        with (
+            ProcessPoolExecutor(max_workers=args.jobs) as pool,
+            partial.open("a") as log,
+        ):
+            pending = [
+                pool.submit(play, job)
+                for key, job in zip(job_keys, jobs, strict=True)
+                if key not in previous
+            ]
+            for future in as_completed(pending):
+                entry = future.result()
+                verify(entry)
+                log.write(json.dumps(entry) + "\n")
+                log.flush()
+                previous[entry["candidate"], entry["radius"], entry["opponent"]] = entry
                 report = entry["report"]
-                if report["implementation_sha256"] != engine_hash:
-                    raise ValueError(f"Evaluator differs from upstream {REVISION}")
-                if (
-                    report["policies"][0]["sha256"]
-                    != candidate_hashes[entry["candidate"]]
-                ):
-                    raise ValueError("Candidate changed during evaluation")
-                if report["policies"][1]["sha256"] != checked[entry["opponent"]]:
-                    raise ValueError("Opponent changed during evaluation")
-                results.append(entry)
                 print(
                     entry["candidate"],
                     entry["radius"],
@@ -169,7 +199,7 @@ def main():
                     report["draws"],
                     flush=True,
                 )
-    args.output.parent.mkdir(exist_ok=True, parents=True)
+        results = [previous[key] for key in job_keys]
     with args.output.open("x") as output:
         json.dump(
             {"upstream_revision": REVISION, "opponents": checked, "matchups": results},
@@ -177,6 +207,7 @@ def main():
             indent=2,
         )
         output.write("\n")
+    partial.unlink()
 
 
 if __name__ == "__main__":
