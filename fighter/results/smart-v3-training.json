@@ -1,0 +1,235 @@
+{
+  "method": "cross_entropy_search_smart_commander",
+  "learned": "nine commander parameters; walker weights frozen",
+  "rules": {
+    "radius": 0.5,
+    "time_limit": 30,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+  },
+  "train_seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "held_out_test_seeds": [
+    201,
+    202,
+    203,
+    204
+  ],
+  "opponents": [
+    [
+      "policies/alpha_walking.onnx",
+      "pressure"
+    ],
+    [
+      "policies/velstand.onnx",
+      "counter"
+    ],
+    [
+      "policies/alpha_walking.onnx",
+      "chase"
+    ]
+  ],
+  "population": 16,
+  "generations": 8,
+  "best_parameters": {
+    "speed": 0.4012174250999718,
+    "turn_gain": 2.2425935887025426,
+    "turn_limit": 1.045105828297608,
+    "edge_margin": 0.098349562294085,
+    "alignment_floor": 0.30637462046543035,
+    "push_bias": 0.0,
+    "lead_time": 0.097511552010434,
+    "charge_speed": 0.5225665996841169,
+    "charge_distance": 0.15817151655933032
+  },
+  "best_training": {
+    "wins": 11,
+    "losses": 2,
+    "draws": 11,
+    "voids": 0,
+    "faults": 0,
+    "bouts": 24,
+    "contact": 24,
+    "per_opponent": [
+      {
+        "wins": 2,
+        "losses": 1,
+        "draws": 5,
+        "voids": 0,
+        "faults": 0,
+        "bouts": 8,
+        "contact": 8
+      },
+      {
+        "wins": 6,
+        "losses": 0,
+        "draws": 2,
+        "voids": 0,
+        "faults": 0,
+        "bouts": 8,
+        "contact": 8
+      },
+      {
+        "wins": 3,
+        "losses": 1,
+        "draws": 4,
+        "voids": 0,
+        "faults": 0,
+        "bouts": 8,
+        "contact": 8
+      }
+    ]
+  },
+  "best_held_out": {
+    "wins": 5,
+    "losses": 0,
+    "draws": 19,
+    "voids": 0,
+    "faults": 0,
+    "bouts": 24,
+    "contact": 24,
+    "per_opponent": [
+      {
+        "wins": 0,
+        "losses": 0,
+        "draws": 8,
+        "voids": 0,
+        "faults": 0,
+        "bouts": 8,
+        "contact": 8
+      },
+      {
+        "wins": 3,
+        "losses": 0,
+        "draws": 5,
+        "voids": 0,
+        "faults": 0,
+        "bouts": 8,
+        "contact": 8
+      },
+      {
+        "wins": 2,
+        "losses": 0,
+        "draws": 6,
+        "voids": 0,
+        "faults": 0,
+        "bouts": 8,
+        "contact": 8
+      }
+    ]
+  },
+  "history": [
+    {
+      "generation": 0,
+      "best_fitness": [
+        0.20833333333333334,
+        1.0
+      ],
+      "gen_best": [
+        0.20833333333333334,
+        1.0
+      ],
+      "best_train": 7,
+      "wall": 203.2
+    },
+    {
+      "generation": 1,
+      "best_fitness": [
+        0.20833333333333334,
+        1.0
+      ],
+      "gen_best": [
+        0.20833333333333334,
+        1.0
+      ],
+      "best_train": 7,
+      "wall": 402.2
+    },
+    {
+      "generation": 2,
+      "best_fitness": [
+        0.375,
+        1.0
+      ],
+      "gen_best": [
+        0.375,
+        1.0
+      ],
+      "best_train": 11,
+      "wall": 598.6
+    },
+    {
+      "generation": 3,
+      "best_fitness": [
+        0.375,
+        1.0
+      ],
+      "gen_best": [
+        0.375,
+        1.0
+      ],
+      "best_train": 11,
+      "wall": 785.2
+    },
+    {
+      "generation": 4,
+      "best_fitness": [
+        0.375,
+        1.0
+      ],
+      "gen_best": [
+        0.375,
+        1.0
+      ],
+      "best_train": 11,
+      "wall": 972.8
+    },
+    {
+      "generation": 5,
+      "best_fitness": [
+        0.375,
+        1.0
+      ],
+      "gen_best": [
+        0.375,
+        1.0
+      ],
+      "best_train": 11,
+      "wall": 1166.0
+    },
+    {
+      "generation": 6,
+      "best_fitness": [
+        0.375,
+        1.0
+      ],
+      "gen_best": [
+        0.375,
+        1.0
+      ],
+      "best_train": 11,
+      "wall": 1353.6
+    },
+    {
+      "generation": 7,
+      "best_fitness": [
+        0.375,
+        1.0
+      ],
+      "gen_best": [
+        0.375,
+        1.0
+      ],
+      "best_train": 11,
+      "wall": 1534.9
+    }
+  ],
+  "wall_seconds": 1555.1
+}

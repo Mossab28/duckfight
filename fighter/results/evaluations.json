@@ -1,0 +1,3248 @@
+{
+ "confirm": {
+  "rookie-starter--alpha_walking-chase": {
+   "seeds": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    2,
+    3
+   ],
+   "draws": 7,
+   "voids": 0,
+   "contact_bouts": 12,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 301,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 301,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 302,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 302,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 13.019999999999811
+    },
+    {
+     "seed": 303,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 23.299999999999592
+    },
+    {
+     "seed": 303,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 304,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 304,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 0,
+     "reason": "ringout",
+     "elapsed": 23.064999999999596
+    },
+    {
+     "seed": 305,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 305,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 0,
+     "reason": "ringout",
+     "elapsed": 18.174999999999702
+    },
+    {
+     "seed": 306,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 306,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 9.539999999999885
+    }
+   ]
+  },
+  "rookie-starter--alpha_walking-pressure": {
+   "seeds": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    1,
+    0
+   ],
+   "draws": 11,
+   "voids": 0,
+   "contact_bouts": 12,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 301,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 301,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 302,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 302,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 303,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 303,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 304,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 304,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 0,
+     "reason": "ringout",
+     "elapsed": 14.48999999999978
+    },
+    {
+     "seed": 305,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 305,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 306,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 306,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    }
+   ]
+  },
+  "rookie-starter--velstand-counter": {
+   "seeds": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    0,
+    2
+   ],
+   "draws": 10,
+   "voids": 0,
+   "contact_bouts": 12,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 301,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 301,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 302,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 302,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 303,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 303,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 13.804999999999795
+    },
+    {
+     "seed": 304,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 304,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 305,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 305,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 306,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 306,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 17.984999999999705
+    }
+   ]
+  },
+  "smart-v3--alpha_walking-chase": {
+   "seeds": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    3,
+    1
+   ],
+   "draws": 8,
+   "voids": 0,
+   "contact_bouts": 12,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 301,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 301,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 302,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 302,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 303,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 303,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 0,
+     "reason": "ringout",
+     "elapsed": 18.304999999999698
+    },
+    {
+     "seed": 304,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 304,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 16.87499999999973
+    },
+    {
+     "seed": 305,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 305,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 306,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 0,
+     "reason": "ringout",
+     "elapsed": 19.10499999999968
+    },
+    {
+     "seed": 306,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 0,
+     "reason": "ringout",
+     "elapsed": 12.574999999999822
+    }
+   ]
+  },
+  "smart-v3--alpha_walking-pressure": {
+   "seeds": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    1,
+    2
+   ],
+   "draws": 9,
+   "voids": 0,
+   "contact_bouts": 12,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 301,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 0,
+     "reason": "ringout",
+     "elapsed": 21.889999999999624
+    },
+    {
+     "seed": 301,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 8.124999999999917
+    },
+    {
+     "seed": 302,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 302,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 303,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 303,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 304,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 24.769999999999563
+    },
+    {
+     "seed": 304,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 305,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 305,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 306,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 306,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    }
+   ]
+  },
+  "smart-v3--velstand-counter": {
+   "seeds": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    3,
+    0
+   ],
+   "draws": 9,
+   "voids": 0,
+   "contact_bouts": 12,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 301,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 301,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 302,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 0,
+     "reason": "ringout",
+     "elapsed": 10.25999999999987
+    },
+    {
+     "seed": 302,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 303,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 303,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 304,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 0,
+     "reason": "ringout",
+     "elapsed": 11.564999999999843
+    },
+    {
+     "seed": 304,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 305,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 305,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 0,
+     "reason": "ringout",
+     "elapsed": 8.9149999999999
+    },
+    {
+     "seed": 306,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 306,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    }
+   ]
+  },
+  "trained-v1--alpha_walking-chase": {
+   "seeds": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    0,
+    4
+   ],
+   "draws": 8,
+   "voids": 0,
+   "contact_bouts": 12,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 301,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 301,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 302,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 302,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 303,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 303,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 304,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 25.64499999999954
+    },
+    {
+     "seed": 304,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 17.549999999999716
+    },
+    {
+     "seed": 305,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 22.159999999999616
+    },
+    {
+     "seed": 305,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 15.164999999999766
+    },
+    {
+     "seed": 306,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 306,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    }
+   ]
+  },
+  "trained-v1--alpha_walking-pressure": {
+   "seeds": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    0,
+    0
+   ],
+   "draws": 12,
+   "voids": 0,
+   "contact_bouts": 12,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 301,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 301,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 302,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 302,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 303,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 303,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 304,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 304,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 305,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 305,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 306,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 306,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    }
+   ]
+  },
+  "trained-v1--velstand-counter": {
+   "seeds": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    0,
+    2
+   ],
+   "draws": 10,
+   "voids": 0,
+   "contact_bouts": 12,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 301,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 301,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 10.76999999999986
+    },
+    {
+     "seed": 302,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 15.89999999999975
+    },
+    {
+     "seed": 302,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 303,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 303,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 304,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 304,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 305,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 305,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 306,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 306,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    }
+   ]
+  }
+ },
+ "h2h": {
+  "smart-v3--my-first-sumo": {
+   "seeds": [
+    401,
+    402,
+    403,
+    404,
+    405,
+    406
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    1,
+    0
+   ],
+   "draws": 11,
+   "voids": 0,
+   "contact_bouts": 12,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 401,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 401,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 402,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 402,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 403,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 403,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 404,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 0,
+     "reason": "ringout",
+     "elapsed": 18.484999999999694
+    },
+    {
+     "seed": 404,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 405,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 405,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 406,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 406,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    }
+   ]
+  },
+  "smart-v3--rookie-starter": {
+   "seeds": [
+    401,
+    402,
+    403,
+    404,
+    405,
+    406
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    0,
+    0
+   ],
+   "draws": 12,
+   "voids": 0,
+   "contact_bouts": 12,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 401,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 401,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 402,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 402,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 403,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 403,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 404,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 404,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 405,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 405,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 406,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 406,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    }
+   ]
+  },
+  "smart-v3--trained-v1": {
+   "seeds": [
+    401,
+    402,
+    403,
+    404,
+    405,
+    406
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    1,
+    3
+   ],
+   "draws": 8,
+   "voids": 0,
+   "contact_bouts": 12,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 401,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 401,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 402,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 402,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 19.389999999999677
+    },
+    {
+     "seed": 403,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 14.99499999999977
+    },
+    {
+     "seed": 403,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 404,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 26.24999999999953
+    },
+    {
+     "seed": 404,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 405,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 0,
+     "reason": "ringout",
+     "elapsed": 5.909999999999962
+    },
+    {
+     "seed": 405,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 406,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 406,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    }
+   ]
+  }
+ },
+ "tourney": {
+  "my-first-sumo--alpha_walking-chase": {
+   "seeds": [
+    201,
+    202,
+    203,
+    204
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    0,
+    0
+   ],
+   "draws": 8,
+   "voids": 0,
+   "contact_bouts": 8,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    }
+   ]
+  },
+  "my-first-sumo--alpha_walking-pressure": {
+   "seeds": [
+    201,
+    202,
+    203,
+    204
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    0,
+    3
+   ],
+   "draws": 5,
+   "voids": 0,
+   "contact_bouts": 8,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 18.324999999999697
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 23.569999999999588
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 9.189999999999893
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    }
+   ]
+  },
+  "my-first-sumo--velstand-counter": {
+   "seeds": [
+    201,
+    202,
+    203,
+    204
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    0,
+    0
+   ],
+   "draws": 8,
+   "voids": 0,
+   "contact_bouts": 8,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    }
+   ]
+  },
+  "rookie-starter--alpha_walking-chase": {
+   "seeds": [
+    201,
+    202,
+    203,
+    204
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    1,
+    2
+   ],
+   "draws": 5,
+   "voids": 0,
+   "contact_bouts": 8,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 29.759999999999454
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 29.16999999999947
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 0,
+     "reason": "ringout",
+     "elapsed": 24.509999999999568
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    }
+   ]
+  },
+  "rookie-starter--alpha_walking-pressure": {
+   "seeds": [
+    201,
+    202,
+    203,
+    204
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    0,
+    0
+   ],
+   "draws": 8,
+   "voids": 0,
+   "contact_bouts": 8,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    }
+   ]
+  },
+  "rookie-starter--velstand-counter": {
+   "seeds": [
+    201,
+    202,
+    203,
+    204
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    0,
+    2
+   ],
+   "draws": 6,
+   "voids": 0,
+   "contact_bouts": 8,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 27.009999999999515
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 18.134999999999703
+    }
+   ]
+  },
+  "smart-v0--alpha_walking-chase": {
+   "seeds": [
+    201,
+    202,
+    203,
+    204
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    0,
+    2
+   ],
+   "draws": 6,
+   "voids": 0,
+   "contact_bouts": 8,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 9.39499999999989
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 7.904999999999919
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    }
+   ]
+  },
+  "smart-v0--alpha_walking-pressure": {
+   "seeds": [
+    201,
+    202,
+    203,
+    204
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    0,
+    3
+   ],
+   "draws": 5,
+   "voids": 0,
+   "contact_bouts": 8,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 8.944999999999899
+    },
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 9.28999999999989
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 12.65499999999982
+    }
+   ]
+  },
+  "smart-v0--velstand-counter": {
+   "seeds": [
+    201,
+    202,
+    203,
+    204
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    1,
+    2
+   ],
+   "draws": 5,
+   "voids": 0,
+   "contact_bouts": 8,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 18.404999999999696
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 9.284999999999892
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 0,
+     "reason": "ringout",
+     "elapsed": 11.739999999999839
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    }
+   ]
+  },
+  "trained-v1--alpha_walking-chase": {
+   "seeds": [
+    201,
+    202,
+    203,
+    204
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    0,
+    1
+   ],
+   "draws": 7,
+   "voids": 0,
+   "contact_bouts": 8,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 18.2349999999997
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    }
+   ]
+  },
+  "trained-v1--alpha_walking-pressure": {
+   "seeds": [
+    201,
+    202,
+    203,
+    204
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    0,
+    1
+   ],
+   "draws": 7,
+   "voids": 0,
+   "contact_bouts": 8,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 7.314999999999932
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    }
+   ]
+  },
+  "trained-v1--velstand-counter": {
+   "seeds": [
+    201,
+    202,
+    203,
+    204
+   ],
+   "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+   },
+   "wins": [
+    1,
+    1
+   ],
+   "draws": 6,
+   "voids": 0,
+   "contact_bouts": 8,
+   "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "mujoco": "3.10.0",
+    "onnxruntime": "1.24.4",
+    "numpy": "2.4.1"
+   },
+   "bouts": [
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 201,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 1,
+     "reason": "ringout",
+     "elapsed": 24.329999999999572
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 202,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": 0,
+     "reason": "ringout",
+     "elapsed": 11.939999999999834
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 203,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      0,
+      1
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    },
+    {
+     "seed": 204,
+     "entrants_by_side": [
+      1,
+      0
+     ],
+     "winner": null,
+     "reason": "timeout",
+     "elapsed": 29.99999999999945
+    }
+   ]
+  }
+ }
+}
