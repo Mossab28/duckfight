@@ -1,4 +1,6 @@
-# GRPO commanders (trained in the 0.5 m ring)
+# GRPO commanders
+
+## Models trained on a 0.5 m ring
 
 Critic-free GRPO (grpo/train_grpo.py) fine-tuned from ppo-v3-ck1, 30 min on a g4dn.12xlarge,
 kit league (alpha_walking and velstand x pressure/counter/chase/retreat/idle, rookie, smart-v3),
@@ -14,3 +16,12 @@ kit league (alpha_walking and velstand x pressure/counter/chase/retreat/idle, ro
 
 None clearly beats ppo-v3-ck1 at 0.5 m. Not evaluated at 1 m yet (team rule: 1 m from now on).
 Per-opponent detail: grpo-r05-301-306.json. Seeds 601-610 untouched.
+
+## Models trained on a 1 m ring
+
+| Model | Best checkpoint | Last checkpoint |
+| --- | --- | --- |
+| G4, shaping without KL | [Iteration 14](grpo-G4-1m-shape-best.onnx) | [Iteration 18](grpo-G4-1m-shape-last.onnx) |
+| G5, shaping with KL | [Iteration 16](grpo-G5-1m-kl-best.onnx) | [Iteration 18](grpo-G5-1m-kl-last.onnx) |
+
+[Compare the 0.5 m and 1 m training runs in the 0.5 m arena](../benchmarks/grpo-ppo-r05-301-306.md).
