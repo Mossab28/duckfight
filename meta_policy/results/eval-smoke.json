@@ -1,0 +1,135 @@
+{
+  "seeds": [
+    301,
+    302
+  ],
+  "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+  },
+  "candidates": {
+    "meta": {
+      "totals": {
+        "wins": 3,
+        "losses": 5,
+        "draws": 20,
+        "voids": 0
+      },
+      "matchups": {
+        "alpha_walking:pressure": {
+          "wins": 1,
+          "losses": 1,
+          "draws": 2,
+          "voids": 0,
+          "contact_bouts": 4
+        },
+        "alpha_walking:chase": {
+          "wins": 2,
+          "losses": 0,
+          "draws": 2,
+          "voids": 0,
+          "contact_bouts": 4
+        },
+        "velstand:counter": {
+          "wins": 0,
+          "losses": 2,
+          "draws": 2,
+          "voids": 0,
+          "contact_bouts": 4
+        },
+        "rookie-starter:file": {
+          "wins": 0,
+          "losses": 0,
+          "draws": 4,
+          "voids": 0,
+          "contact_bouts": 4
+        },
+        "my-first-sumo:file": {
+          "wins": 0,
+          "losses": 0,
+          "draws": 4,
+          "voids": 0,
+          "contact_bouts": 4
+        },
+        "trained-v1:file": {
+          "wins": 0,
+          "losses": 0,
+          "draws": 4,
+          "voids": 0,
+          "contact_bouts": 4
+        },
+        "smart-v3:file": {
+          "wins": 0,
+          "losses": 2,
+          "draws": 2,
+          "voids": 0,
+          "contact_bouts": 4
+        }
+      }
+    },
+    "smart": {
+      "totals": {
+        "wins": 9,
+        "losses": 2,
+        "draws": 17,
+        "voids": 0
+      },
+      "matchups": {
+        "alpha_walking:pressure": {
+          "wins": 1,
+          "losses": 1,
+          "draws": 2,
+          "voids": 0,
+          "contact_bouts": 4
+        },
+        "alpha_walking:chase": {
+          "wins": 0,
+          "losses": 0,
+          "draws": 4,
+          "voids": 0,
+          "contact_bouts": 4
+        },
+        "velstand:counter": {
+          "wins": 1,
+          "losses": 0,
+          "draws": 3,
+          "voids": 0,
+          "contact_bouts": 4
+        },
+        "rookie-starter:file": {
+          "wins": 0,
+          "losses": 0,
+          "draws": 4,
+          "voids": 0,
+          "contact_bouts": 4
+        },
+        "my-first-sumo:file": {
+          "wins": 3,
+          "losses": 0,
+          "draws": 1,
+          "voids": 0,
+          "contact_bouts": 4
+        },
+        "trained-v1:file": {
+          "wins": 3,
+          "losses": 0,
+          "draws": 1,
+          "voids": 0,
+          "contact_bouts": 4
+        },
+        "smart-v3:file": {
+          "wins": 1,
+          "losses": 1,
+          "draws": 2,
+          "voids": 0,
+          "contact_bouts": 4
+        }
+      }
+    }
+  }
+}

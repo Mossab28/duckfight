@@ -1,0 +1,36 @@
+{
+  "name": "meta-v1",
+  "source": "meta-v1.onnx",
+  "sha256": "8d0116ba586d17d58faae7c6b554d09b4c2c12df5c3b868be4eeaf27bc0c612e",
+  "contract": "sumo_v1",
+  "declared_tactic": null,
+  "action_scale": 1.0,
+  "metadata": {
+    "action_scale": "1.0",
+    "command_names": "twist,head_pose,body_pose",
+    "commander": "counterfactual_meta_gate",
+    "default_joint_pos": "0.000,-0.087,-0.458,-0.005,0.453,0.349,0.349,0.000,0.000,0.000,0.087,0.458,0.005,-0.453",
+    "duckfight_contract": "sumo_v1",
+    "gate_experts": "[\"smart-v3\", \"charger\", \"guardian\", \"interceptor\"]",
+    "gate_temperature": "0.35",
+    "gate_validation": "{\"train\": {\"mean_oracle_regret\": 0.021321600303053856, \"samples\": 1414, \"top1_accuracy\": 0.4893917963224894}, \"validation\": {\"mean_oracle_regret\": 0.035833537578582764, \"samples\": 373, \"top1_accuracy\": 0.41823056300268097}}",
+    "joint_damping": "0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000",
+    "joint_names": "left_hip_yaw,left_hip_roll,left_hip_pitch,left_knee,left_ankle,neck_pitch,head_pitch,head_yaw,head_roll,right_hip_yaw,right_hip_roll,right_hip_pitch,right_knee,right_ankle",
+    "joint_stiffness": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+    "observation_names": "base_ang_vel,projected_gravity,joint_pos,joint_vel,actions,command,head_command,body_command",
+    "run_path": "None",
+    "walking_policy": "alpha_walking.onnx"
+  },
+  "strategy": "autonomous",
+  "input": [
+    1,
+    72
+  ],
+  "output": [
+    1,
+    14
+  ],
+  "test_inference_ms": 0.828,
+  "valid": true,
+  "note": "Compatibility smoke test; run a physics evaluation before submitting."
+}
