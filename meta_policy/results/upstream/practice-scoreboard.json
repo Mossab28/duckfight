@@ -1,0 +1,120 @@
+{
+  "upstream_revision": "14c08608d6d3b361f910a9c4388375c18cce85f6",
+  "radius_m": 1.0,
+  "time_limit_s": 30,
+  "seeds": [
+    721,
+    722,
+    723,
+    724,
+    725,
+    726,
+    727,
+    728
+  ],
+  "both_sides": true,
+  "columns": [
+    "wins",
+    "losses",
+    "draws"
+  ],
+  "source": "Completed score lines from the upstream evaluator. The three smart-v3 generated opponents have per-bout evidence in practice-examples.json.",
+  "scores": {
+    "ppo-v3-ck1": {
+      "alpha-pressure": [
+        0,
+        0,
+        16
+      ],
+      "velstand-counter": [
+        0,
+        0,
+        16
+      ],
+      "rookie-starter": [
+        0,
+        0,
+        16
+      ],
+      "default-example": [
+        0,
+        2,
+        14
+      ],
+      "hackathon-example": [
+        0,
+        0,
+        16
+      ],
+      "cpu-pilot": [
+        0,
+        1,
+        15
+      ]
+    },
+    "meta-finish-v2": {
+      "alpha-pressure": [
+        0,
+        0,
+        16
+      ],
+      "velstand-counter": [
+        0,
+        0,
+        16
+      ],
+      "rookie-starter": [
+        0,
+        0,
+        16
+      ],
+      "default-example": [
+        3,
+        2,
+        11
+      ],
+      "hackathon-example": [
+        0,
+        0,
+        16
+      ],
+      "cpu-pilot": [
+        1,
+        2,
+        13
+      ]
+    },
+    "smart-v3": {
+      "alpha-pressure": [
+        3,
+        0,
+        13
+      ],
+      "velstand-counter": [
+        1,
+        0,
+        15
+      ],
+      "rookie-starter": [
+        1,
+        0,
+        15
+      ],
+      "default-example": [
+        0,
+        0,
+        16
+      ],
+      "hackathon-example": [
+        0,
+        0,
+        16
+      ],
+      "cpu-pilot": [
+        1,
+        0,
+        15
+      ]
+    }
+  }
+}

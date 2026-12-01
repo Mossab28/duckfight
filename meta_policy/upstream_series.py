@@ -129,12 +129,15 @@ def main():
         "--candidate-sha256", help="Expected digest for an alternate candidate"
     )
     parser.add_argument("--jobs", type=int, default=2)
+    parser.add_argument("--seeds", type=int, nargs="+", default=SEEDS)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new report path")
     if args.jobs < 1:
         parser.error("--jobs must be positive")
+    if len(set(args.seeds)) != len(args.seeds):
+        parser.error("--seeds must be distinct")
     candidate_path = args.candidate.resolve()
     candidate = candidate_path.stem
     if candidate in OPPONENTS:
@@ -167,7 +170,7 @@ def main():
             raise RuntimeError(f"Unexpected policy digest: {name}")
     with ProcessPoolExecutor(max_workers=args.jobs) as pool:
         run = partial(run_series, candidate=candidate, policies=policies)
-        results = list(pool.map(run, product(OPPONENTS, SEEDS, (0, 1))))
+        results = list(pool.map(run, product(OPPONENTS, args.seeds, (0, 1))))
     runtime = results[0][1]
     if any(other != runtime for _, other in results):
         raise RuntimeError("Runner changed across matches")
@@ -197,7 +200,7 @@ def main():
         "event_rules_hash": RULES_HASH,
         "event_rules_url": "https://duckfight.club/api/club/public/events",
         "rules": RULES.to_dict(),
-        "series_seeds": SEEDS,
+        "series_seeds": args.seeds,
         "tiebreak": "For a drawn series, reverse starting sides and use round_seed(series_seed, 5) "
         "as the new single-match seed. No coin is tossed.",
         "policies": {
