@@ -16,7 +16,9 @@ from pathlib import Path
 
 import mujoco
 import numpy as np
+import onnx
 import onnxruntime as ort
+from onnx import TensorProto, helper
 
 PROJECT_ROOT = Path(
     os.environ.get("DUCKFIGHT_PROJECT_ROOT", Path(__file__).resolve().parents[1])
@@ -38,9 +40,13 @@ evaluate = _evaluate
 
 POLICIES = KIT / "policies"
 WALKER = POLICIES / "alpha_walking.onnx"
-HOLD = 5  # 100 ms between tactical decisions at the official 50 Hz control rate.
-FEATURE_INDEX = tuple(range(61, 72)) + (3, 4, 5, 0, 1, 2)
-FEATURE_SCALE = np.array([1.0] * 14 + [0.25] * 3, dtype=np.float32)
+PPO_POLICY = PROJECT_ROOT / "ppo" / "candidates" / "ppo-v1-it176.onnx"
+HOLD = 5  # Kept for reproducing v1; v2 collection uses one 20 ms control frame.
+FEATURE_INDEX_V1 = tuple(range(61, 72)) + (3, 4, 5, 0, 1, 2)
+# Previous joint actions are an observable trace of the preceding high-level
+# command. They give a stateless gate enough context to avoid rapid switching.
+FEATURE_INDEX = FEATURE_INDEX_V1 + tuple(range(34, 48))
+FEATURE_SCALE = np.array([1.0] * 14 + [0.25] * 3 + [1.0] * 14, dtype=np.float32)
 
 # Opponents are frozen for collection.  The gate is deliberately not labelled
 # against a simultaneously-learning opponent.
@@ -89,11 +95,35 @@ EXPERTS = (
     Expert("guardian", 0.32, 2.5, 1.1, 0.20, 0.30, 0.02, 0.05, 0.46, 0.15),
     Expert("interceptor", 0.40, 3.5, 1.5, 0.12, 0.0, 0.10, 0.50, 0.58, 0.25),
 )
+EXPERT_NAMES = tuple(expert.name for expert in EXPERTS) + ("ppo-v1-it176",)
 
 
-def feature_vector(obs: np.ndarray) -> np.ndarray:
-    """The exact 17 features later baked into the submitted ONNX graph."""
-    return np.asarray(obs[list(FEATURE_INDEX)] * FEATURE_SCALE, dtype=np.float32)
+def feature_vector(
+    obs: np.ndarray,
+    indices: tuple[int, ...] = FEATURE_INDEX,
+    scales: np.ndarray = FEATURE_SCALE,
+) -> np.ndarray:
+    """The exact tactical features later baked into the submitted ONNX graph."""
+    return np.asarray(obs[list(indices)] * scales, dtype=np.float32)
+
+
+def feature_layout(metadata, width: int):
+    """Recover the input mapping for both explicit and legacy checkpoints/datasets."""
+    if width not in (len(FEATURE_INDEX_V1), len(FEATURE_INDEX)):
+        raise ValueError(f"Unknown tactical feature width: {width}")
+    indices = tuple(
+        int(i) for i in metadata.get("feature_index", FEATURE_INDEX[:width])
+    )
+    scales = np.asarray(
+        metadata.get("feature_scale", FEATURE_SCALE[:width]), dtype=np.float32
+    )
+    if (
+        len(indices) != width
+        or scales.shape != (width,)
+        or any(i < 0 or i >= 72 for i in indices)
+    ):
+        raise ValueError("Tactical feature metadata does not match model input")
+    return indices, scales
 
 
 def scripted_command(obs: np.ndarray, expert: Expert) -> np.ndarray:
@@ -130,8 +160,48 @@ def scripted_command(obs: np.ndarray, expert: Expert) -> np.ndarray:
     return np.array([forward, 0.0, turn], dtype=np.float32)
 
 
+_PPO_COMMANDER = None
+
+
+def _ppo_commander():
+    global _PPO_COMMANDER
+    if _PPO_COMMANDER is None:
+        if not PPO_POLICY.is_file():
+            raise FileNotFoundError(
+                f"PPO expert not found at {PPO_POLICY}; train or copy ppo-v1-it176 first"
+            )
+        model = onnx.load(PPO_POLICY)
+        del model.graph.output[:]
+        model.graph.output.append(
+            helper.make_tensor_value_info("ppo/cmd", TensorProto.FLOAT, [1, 3])
+        )
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = 1
+        options.inter_op_num_threads = 1
+        _PPO_COMMANDER = ort.InferenceSession(
+            model.SerializeToString(),
+            sess_options=options,
+            providers=["CPUExecutionProvider"],
+        )
+    return _PPO_COMMANDER
+
+
+def ppo_command(obs: np.ndarray) -> np.ndarray:
+    session = _ppo_commander()
+    input_name = session.get_inputs()[0].name
+    return session.run(["ppo/cmd"], {input_name: obs[None].astype(np.float32)})[0][0]
+
+
+def expert_command(obs: np.ndarray, expert_index: int) -> np.ndarray:
+    if expert_index < len(EXPERTS):
+        return scripted_command(obs, EXPERTS[expert_index])
+    if expert_index == len(EXPERTS):
+        return ppo_command(obs)
+    raise IndexError(expert_index)
+
+
 def blended_command(obs: np.ndarray, weights: np.ndarray) -> np.ndarray:
-    commands = np.stack([scripted_command(obs, expert) for expert in EXPERTS])
+    commands = np.stack([expert_command(obs, i) for i in range(len(weights))])
     return np.asarray(weights, dtype=np.float32) @ commands
 
 
@@ -282,23 +352,27 @@ class CounterfactualDuel:
             )
             servo.rng.bit_generator.state = copy.deepcopy(state["rng"])
 
-    def step_expert(self, expert_index: int):
-        self.me.command[:] = scripted_command(
-            self.observation(), EXPERTS[int(expert_index)]
-        )
+    def reseed_future_delays(self, seed: int) -> None:
+        """Resample unobserved future actuator delays with independent streams."""
+        streams = np.random.SeedSequence(int(seed)).spawn(len(self.duel.servos))
+        for servo, stream in zip(self.duel.servos, streams, strict=True):
+            servo.rng = np.random.default_rng(stream)
+
+    def step_expert(self, expert_index: int, hold: int = HOLD):
+        self.me.command[:] = expert_command(self.observation(), int(expert_index))
         verdict = None
-        for _ in range(HOLD):
+        for _ in range(hold):
             verdict, self.elapsed, detail = self.duel.step(self.elapsed)
             if verdict is not None:
                 return verdict, detail
         return None, None
 
-    def score_expert(self, expert_index: int, horizon: int) -> float:
+    def score_expert(self, expert_index: int, horizon: int, hold: int = HOLD) -> float:
         """Score one expert from the current state without retaining its trajectory."""
         start_potential = self.potential()
         verdict = None
         for decision in range(horizon):
-            verdict, _ = self.step_expert(expert_index)
+            verdict, _ = self.step_expert(expert_index, hold=hold)
             if verdict is not None:
                 if verdict.reason == "simulation_fault":
                     return -20.0
@@ -307,11 +381,38 @@ class CounterfactualDuel:
                 if verdict.winner is None:
                     return -0.1
                 return -10.0 - (horizon - decision) / horizon
+        return self.state_score(start_potential)
+
+    def state_score(self, start_potential: float) -> float:
+        """Value a non-terminal rollout leaf after real physics has run."""
         own_radius, _ = self.radii()
         progress = self.potential() - start_potential
         safety = np.clip((self.rules.radius - own_radius) / self.rules.radius, -1, 1)
-        return float(3.0 * progress + 0.10 * self.potential() + 0.05 * safety)
+        obs = self.observation()
+        own_upright = float(np.clip(-obs[5], -1, 1))
+        opponent_upright = float(np.clip(obs[71], -1, 1))
+        return float(
+            4.0 * progress
+            + 0.15 * self.potential()
+            + 0.08 * safety
+            + 0.04 * (own_upright - opponent_upright)
+        )
+
+    def terminal_score(
+        self, verdict, decisions_used: int, decision_budget: int
+    ) -> float:
+        """Make the official bout result dominate every shaping term."""
+        urgency = max(0.0, (decision_budget - decisions_used) / max(decision_budget, 1))
+        if verdict.reason == "simulation_fault":
+            return -20.0
+        if verdict.winner == self.side:
+            return 10.0 + urgency
+        if verdict.winner is None:
+            return -0.1
+        return -10.0 - urgency
 
 
 def expert_dicts() -> list[dict]:
-    return [asdict(expert) for expert in EXPERTS]
+    return [asdict(expert) for expert in EXPERTS] + [
+        {"name": "ppo-v1-it176", "source": PPO_POLICY.name}
+    ]

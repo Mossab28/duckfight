@@ -1,0 +1,302 @@
+{
+  "check": {
+    "meta-center-v2": {
+      "bouts": "check-meta-center-v2.json",
+      "W": 3,
+      "L": 5,
+      "D": 34,
+      "reference": "meta-v2",
+      "paired": {
+        "baseline_sha256": "6f54fc82aac74401de5886d641c0a8c01b57c49249bd94b80ac8856d513a02b4",
+        "transitions": {
+          "D->D": 28,
+          "D->W": 2,
+          "L->D": 2,
+          "L->L": 5,
+          "W->D": 4,
+          "W->W": 1
+        },
+        "rescued_losses": 2,
+        "new_losses": 0,
+        "lost_wins": 4,
+        "converted_draws": 2
+      }
+    },
+    "meta-finish-v2": {
+      "bouts": "check-meta-finish-v2.json",
+      "W": 2,
+      "L": 5,
+      "D": 35,
+      "reference": "meta-v2",
+      "paired": {
+        "baseline_sha256": "6f54fc82aac74401de5886d641c0a8c01b57c49249bd94b80ac8856d513a02b4",
+        "transitions": {
+          "D->D": 30,
+          "L->D": 2,
+          "L->L": 5,
+          "W->D": 3,
+          "W->W": 2
+        },
+        "rescued_losses": 2,
+        "new_losses": 0,
+        "lost_wins": 3,
+        "converted_draws": 0
+      }
+    },
+    "meta-inside-ppo": {
+      "bouts": "check-meta-inside-ppo.json",
+      "W": 22,
+      "L": 4,
+      "D": 16,
+      "reference": "ppo-v3-ck1",
+      "paired": {
+        "baseline_sha256": "172d7e5ef7cfd88e396cfc6d1bf1d11e339f2c74cc24703dbc79fa8e38e683f2",
+        "transitions": {
+          "D->D": 15,
+          "D->L": 1,
+          "L->D": 1,
+          "L->L": 3,
+          "W->W": 22
+        },
+        "rescued_losses": 1,
+        "new_losses": 1,
+        "lost_wins": 0,
+        "converted_draws": 0
+      }
+    },
+    "meta-v2": {
+      "bouts": "check-meta-v2.json",
+      "W": 5,
+      "L": 7,
+      "D": 30
+    },
+    "ppo-v3-ck1": {
+      "bouts": "check-ppo-v3-ck1.json",
+      "W": 22,
+      "L": 4,
+      "D": 16
+    }
+  },
+  "dev": {
+    "meta-balance-ppo": {
+      "bouts": "dev-meta-balance-ppo.json",
+      "W": 23,
+      "L": 4,
+      "D": 15,
+      "reference": "ppo-v3-ck1",
+      "paired": {
+        "baseline_sha256": "172d7e5ef7cfd88e396cfc6d1bf1d11e339f2c74cc24703dbc79fa8e38e683f2",
+        "transitions": {
+          "D->D": 15,
+          "L->L": 3,
+          "W->L": 1,
+          "W->W": 23
+        },
+        "rescued_losses": 0,
+        "new_losses": 1,
+        "lost_wins": 1,
+        "converted_draws": 0
+      }
+    },
+    "meta-center-ppo": {
+      "bouts": "dev-meta-center-ppo.json",
+      "W": 24,
+      "L": 3,
+      "D": 15,
+      "reference": "ppo-v3-ck1",
+      "paired": {
+        "baseline_sha256": "172d7e5ef7cfd88e396cfc6d1bf1d11e339f2c74cc24703dbc79fa8e38e683f2",
+        "transitions": {
+          "D->D": 15,
+          "L->L": 3,
+          "W->W": 24
+        },
+        "rescued_losses": 0,
+        "new_losses": 0,
+        "lost_wins": 0,
+        "converted_draws": 0
+      }
+    },
+    "meta-center-v2": {
+      "bouts": "dev-meta-center-v2.json",
+      "W": 7,
+      "L": 1,
+      "D": 34,
+      "reference": "meta-v2",
+      "paired": {
+        "baseline_sha256": "6f54fc82aac74401de5886d641c0a8c01b57c49249bd94b80ac8856d513a02b4",
+        "transitions": {
+          "D->D": 25,
+          "D->W": 2,
+          "L->D": 6,
+          "L->L": 1,
+          "W->D": 3,
+          "W->W": 5
+        },
+        "rescued_losses": 6,
+        "new_losses": 0,
+        "lost_wins": 3,
+        "converted_draws": 2
+      }
+    },
+    "meta-finish-v2": {
+      "bouts": "dev-meta-finish-v2.json",
+      "W": 13,
+      "L": 1,
+      "D": 28,
+      "reference": "meta-v2",
+      "paired": {
+        "baseline_sha256": "6f54fc82aac74401de5886d641c0a8c01b57c49249bd94b80ac8856d513a02b4",
+        "transitions": {
+          "D->D": 19,
+          "D->W": 8,
+          "L->D": 6,
+          "L->L": 1,
+          "W->D": 3,
+          "W->W": 5
+        },
+        "rescued_losses": 6,
+        "new_losses": 0,
+        "lost_wins": 3,
+        "converted_draws": 8
+      }
+    },
+    "meta-inside-ppo": {
+      "bouts": "dev-meta-inside-ppo.json",
+      "W": 25,
+      "L": 3,
+      "D": 14,
+      "reference": "ppo-v3-ck1",
+      "paired": {
+        "baseline_sha256": "172d7e5ef7cfd88e396cfc6d1bf1d11e339f2c74cc24703dbc79fa8e38e683f2",
+        "transitions": {
+          "D->D": 14,
+          "D->W": 1,
+          "L->L": 3,
+          "W->W": 24
+        },
+        "rescued_losses": 0,
+        "new_losses": 0,
+        "lost_wins": 0,
+        "converted_draws": 1
+      }
+    },
+    "meta-v2": {
+      "bouts": "dev-meta-v2.json",
+      "W": 8,
+      "L": 7,
+      "D": 27
+    },
+    "meta-v3": {
+      "bouts": "dev-meta-v3.json",
+      "W": 9,
+      "L": 3,
+      "D": 30,
+      "reference": "meta-v2",
+      "paired": {
+        "baseline_sha256": "6f54fc82aac74401de5886d641c0a8c01b57c49249bd94b80ac8856d513a02b4",
+        "transitions": {
+          "D->D": 18,
+          "D->L": 2,
+          "D->W": 7,
+          "L->D": 6,
+          "L->L": 1,
+          "W->D": 6,
+          "W->W": 2
+        },
+        "rescued_losses": 6,
+        "new_losses": 2,
+        "lost_wins": 6,
+        "converted_draws": 7
+      }
+    },
+    "ppo-v3-ck1": {
+      "bouts": "dev-ppo-v3-ck1.json",
+      "W": 24,
+      "L": 3,
+      "D": 15
+    }
+  },
+  "hold": {
+    "meta-center-v2": {
+      "bouts": "hold-meta-center-v2.json",
+      "W": 9,
+      "L": 5,
+      "D": 56,
+      "reference": "meta-v2",
+      "paired": {
+        "baseline_sha256": "6f54fc82aac74401de5886d641c0a8c01b57c49249bd94b80ac8856d513a02b4",
+        "transitions": {
+          "D->D": 49,
+          "D->W": 1,
+          "L->D": 3,
+          "L->L": 5,
+          "L->W": 1,
+          "W->D": 4,
+          "W->W": 7
+        },
+        "rescued_losses": 4,
+        "new_losses": 0,
+        "lost_wins": 4,
+        "converted_draws": 1
+      }
+    },
+    "meta-finish-v2": {
+      "bouts": "hold-meta-finish-v2.json",
+      "W": 19,
+      "L": 3,
+      "D": 48,
+      "reference": "meta-v2",
+      "paired": {
+        "baseline_sha256": "6f54fc82aac74401de5886d641c0a8c01b57c49249bd94b80ac8856d513a02b4",
+        "transitions": {
+          "D->D": 41,
+          "D->W": 9,
+          "L->D": 3,
+          "L->L": 3,
+          "L->W": 3,
+          "W->D": 4,
+          "W->W": 7
+        },
+        "rescued_losses": 6,
+        "new_losses": 0,
+        "lost_wins": 4,
+        "converted_draws": 9
+      }
+    },
+    "meta-inside-ppo": {
+      "bouts": "hold-meta-inside-ppo.json",
+      "W": 38,
+      "L": 9,
+      "D": 23,
+      "reference": "ppo-v3-ck1",
+      "paired": {
+        "baseline_sha256": "172d7e5ef7cfd88e396cfc6d1bf1d11e339f2c74cc24703dbc79fa8e38e683f2",
+        "transitions": {
+          "D->D": 22,
+          "D->L": 1,
+          "L->D": 1,
+          "L->L": 7,
+          "W->L": 1,
+          "W->W": 38
+        },
+        "rescued_losses": 1,
+        "new_losses": 2,
+        "lost_wins": 1,
+        "converted_draws": 0
+      }
+    },
+    "meta-v2": {
+      "bouts": "hold-meta-v2.json",
+      "W": 11,
+      "L": 9,
+      "D": 50
+    },
+    "ppo-v3-ck1": {
+      "bouts": "hold-ppo-v3-ck1.json",
+      "W": 39,
+      "L": 8,
+      "D": 23
+    }
+  }
+}

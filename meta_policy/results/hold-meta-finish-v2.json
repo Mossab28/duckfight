@@ -1,0 +1,695 @@
+{
+  "name": "meta-finish-v2",
+  "seeds": [
+    491,
+    492,
+    493,
+    494,
+    495
+  ],
+  "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+  },
+  "bouts": [
+    {
+      "opponent": "alpha_walking:pressure",
+      "seed": 491,
+      "physics_seed": 762939830,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "alpha_walking:pressure",
+      "seed": 491,
+      "physics_seed": 762939830,
+      "side": 1,
+      "elapsed": 22.684999999999604,
+      "reason": "ringout",
+      "outcome": "L"
+    },
+    {
+      "opponent": "alpha_walking:pressure",
+      "seed": 492,
+      "physics_seed": 1895351410,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "alpha_walking:pressure",
+      "seed": 492,
+      "physics_seed": 1895351410,
+      "side": 1,
+      "elapsed": 27.779999999999497,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "alpha_walking:pressure",
+      "seed": 493,
+      "physics_seed": 2418724159,
+      "side": 0,
+      "elapsed": 11.379999999999846,
+      "reason": "ringout",
+      "outcome": "L"
+    },
+    {
+      "opponent": "alpha_walking:pressure",
+      "seed": 493,
+      "physics_seed": 2418724159,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "alpha_walking:pressure",
+      "seed": 494,
+      "physics_seed": 2988687515,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "alpha_walking:pressure",
+      "seed": 494,
+      "physics_seed": 2988687515,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "alpha_walking:pressure",
+      "seed": 495,
+      "physics_seed": 1172801675,
+      "side": 0,
+      "elapsed": 18.2199999999997,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "alpha_walking:pressure",
+      "seed": 495,
+      "physics_seed": 1172801675,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "alpha_walking:chase",
+      "seed": 491,
+      "physics_seed": 762939830,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "alpha_walking:chase",
+      "seed": 491,
+      "physics_seed": 762939830,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "alpha_walking:chase",
+      "seed": 492,
+      "physics_seed": 1895351410,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "alpha_walking:chase",
+      "seed": 492,
+      "physics_seed": 1895351410,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "alpha_walking:chase",
+      "seed": 493,
+      "physics_seed": 2418724159,
+      "side": 0,
+      "elapsed": 12.17499999999983,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "alpha_walking:chase",
+      "seed": 493,
+      "physics_seed": 2418724159,
+      "side": 1,
+      "elapsed": 21.604999999999627,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "alpha_walking:chase",
+      "seed": 494,
+      "physics_seed": 2988687515,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "alpha_walking:chase",
+      "seed": 494,
+      "physics_seed": 2988687515,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "alpha_walking:chase",
+      "seed": 495,
+      "physics_seed": 1172801675,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "alpha_walking:chase",
+      "seed": 495,
+      "physics_seed": 1172801675,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "velstand:counter",
+      "seed": 491,
+      "physics_seed": 762939830,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "velstand:counter",
+      "seed": 491,
+      "physics_seed": 762939830,
+      "side": 1,
+      "elapsed": 28.794999999999476,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "velstand:counter",
+      "seed": 492,
+      "physics_seed": 1895351410,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "velstand:counter",
+      "seed": 492,
+      "physics_seed": 1895351410,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "velstand:counter",
+      "seed": 493,
+      "physics_seed": 2418724159,
+      "side": 0,
+      "elapsed": 29.57499999999946,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "velstand:counter",
+      "seed": 493,
+      "physics_seed": 2418724159,
+      "side": 1,
+      "elapsed": 10.139999999999873,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "velstand:counter",
+      "seed": 494,
+      "physics_seed": 2988687515,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "velstand:counter",
+      "seed": 494,
+      "physics_seed": 2988687515,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "velstand:counter",
+      "seed": 495,
+      "physics_seed": 1172801675,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "velstand:counter",
+      "seed": 495,
+      "physics_seed": 1172801675,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "rookie-starter:file",
+      "seed": 491,
+      "physics_seed": 762939830,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "rookie-starter:file",
+      "seed": 491,
+      "physics_seed": 762939830,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "rookie-starter:file",
+      "seed": 492,
+      "physics_seed": 1895351410,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "rookie-starter:file",
+      "seed": 492,
+      "physics_seed": 1895351410,
+      "side": 1,
+      "elapsed": 23.219999999999594,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "rookie-starter:file",
+      "seed": 493,
+      "physics_seed": 2418724159,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "rookie-starter:file",
+      "seed": 493,
+      "physics_seed": 2418724159,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "rookie-starter:file",
+      "seed": 494,
+      "physics_seed": 2988687515,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "rookie-starter:file",
+      "seed": 494,
+      "physics_seed": 2988687515,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "rookie-starter:file",
+      "seed": 495,
+      "physics_seed": 1172801675,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "rookie-starter:file",
+      "seed": 495,
+      "physics_seed": 1172801675,
+      "side": 1,
+      "elapsed": 29.859999999999452,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "my-first-sumo:file",
+      "seed": 491,
+      "physics_seed": 762939830,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "my-first-sumo:file",
+      "seed": 491,
+      "physics_seed": 762939830,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "my-first-sumo:file",
+      "seed": 492,
+      "physics_seed": 1895351410,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "my-first-sumo:file",
+      "seed": 492,
+      "physics_seed": 1895351410,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "my-first-sumo:file",
+      "seed": 493,
+      "physics_seed": 2418724159,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "my-first-sumo:file",
+      "seed": 493,
+      "physics_seed": 2418724159,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "my-first-sumo:file",
+      "seed": 494,
+      "physics_seed": 2988687515,
+      "side": 0,
+      "elapsed": 14.069999999999789,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "my-first-sumo:file",
+      "seed": 494,
+      "physics_seed": 2988687515,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "my-first-sumo:file",
+      "seed": 495,
+      "physics_seed": 1172801675,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "my-first-sumo:file",
+      "seed": 495,
+      "physics_seed": 1172801675,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "trained-v1:file",
+      "seed": 491,
+      "physics_seed": 762939830,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "trained-v1:file",
+      "seed": 491,
+      "physics_seed": 762939830,
+      "side": 1,
+      "elapsed": 20.04499999999966,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "trained-v1:file",
+      "seed": 492,
+      "physics_seed": 1895351410,
+      "side": 0,
+      "elapsed": 23.92999999999958,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "trained-v1:file",
+      "seed": 492,
+      "physics_seed": 1895351410,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "trained-v1:file",
+      "seed": 493,
+      "physics_seed": 2418724159,
+      "side": 0,
+      "elapsed": 23.679999999999584,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "trained-v1:file",
+      "seed": 493,
+      "physics_seed": 2418724159,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "trained-v1:file",
+      "seed": 494,
+      "physics_seed": 2988687515,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "trained-v1:file",
+      "seed": 494,
+      "physics_seed": 2988687515,
+      "side": 1,
+      "elapsed": 20.54499999999965,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "trained-v1:file",
+      "seed": 495,
+      "physics_seed": 1172801675,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "trained-v1:file",
+      "seed": 495,
+      "physics_seed": 1172801675,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "smart-v3:file",
+      "seed": 491,
+      "physics_seed": 762939830,
+      "side": 0,
+      "elapsed": 16.644999999999733,
+      "reason": "ringout",
+      "outcome": "L"
+    },
+    {
+      "opponent": "smart-v3:file",
+      "seed": 491,
+      "physics_seed": 762939830,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "smart-v3:file",
+      "seed": 492,
+      "physics_seed": 1895351410,
+      "side": 0,
+      "elapsed": 23.714999999999584,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "smart-v3:file",
+      "seed": 492,
+      "physics_seed": 1895351410,
+      "side": 1,
+      "elapsed": 13.774999999999796,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "smart-v3:file",
+      "seed": 493,
+      "physics_seed": 2418724159,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "smart-v3:file",
+      "seed": 493,
+      "physics_seed": 2418724159,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "smart-v3:file",
+      "seed": 494,
+      "physics_seed": 2988687515,
+      "side": 0,
+      "elapsed": 28.294999999999487,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "smart-v3:file",
+      "seed": 494,
+      "physics_seed": 2988687515,
+      "side": 1,
+      "elapsed": 18.414999999999697,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "smart-v3:file",
+      "seed": 495,
+      "physics_seed": 1172801675,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "smart-v3:file",
+      "seed": 495,
+      "physics_seed": 1172801675,
+      "side": 1,
+      "elapsed": 6.779999999999943,
+      "reason": "ringout",
+      "outcome": "W"
+    }
+  ],
+  "opponent_hashes": {
+    "alpha_walking:pressure": "e36332d383997d51401897734cd3e79cf5038406feddb18b4d57ecfb141daa6c",
+    "alpha_walking:chase": "e36332d383997d51401897734cd3e79cf5038406feddb18b4d57ecfb141daa6c",
+    "velstand:counter": "ce894d30b3343036d499bfac1102bdaa58d59a21c1b58401ecb70fb6a2f63e0a",
+    "rookie-starter:file": "3e5bbe562c54a2a191c090f9e5af6ee816cce5b3f291d261777ae994f9e38733",
+    "my-first-sumo:file": "8918d3cc2c6b878b73da7bd2cba724cb7a0f826c051d769188b96d40f28cb091",
+    "trained-v1:file": "78f240aa0c597126a2393b577b7419c4fde380cf9269d1ab6e48b7c2c18e2b40",
+    "smart-v3:file": "b4aca7f554f15e0d7fa6bc99c8bc799fd240f1238e4ce4e396caea9c3f679a20"
+  },
+  "signature": {
+    "engine": "sumo-1",
+    "implementation_sha256": "089b03a3f4b74595ffa1bb03cc815ecba9f09eefcb3f0bc7969b2d98d6c88d2d",
+    "model_sha256": "84b98efe85b2a4d85d03e7695a55f9707eeb59bf731786078a5647711a50ac61",
+    "runtime": {
+      "python": "3.12.16",
+      "system": "Linux",
+      "machine": "x86_64",
+      "mujoco": "3.10.0",
+      "onnxruntime": "1.24.4",
+      "numpy": "2.4.1"
+    }
+  },
+  "sha256": "bd6cf2f9757473a10eb1f12a920497c7e33a9db4c3e00d4dd916261ec3e4c097",
+  "totals": {
+    "D": 48,
+    "L": 3,
+    "W": 19
+  },
+  "paired": {
+    "baseline_sha256": "6f54fc82aac74401de5886d641c0a8c01b57c49249bd94b80ac8856d513a02b4",
+    "transitions": {
+      "D->D": 41,
+      "D->W": 9,
+      "L->D": 3,
+      "L->L": 3,
+      "L->W": 3,
+      "W->D": 4,
+      "W->W": 7
+    },
+    "rescued_losses": 6,
+    "new_losses": 0,
+    "lost_wins": 4,
+    "converted_draws": 9
+  }
+}

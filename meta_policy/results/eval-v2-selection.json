@@ -1,0 +1,80 @@
+{
+  "seeds": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306
+  ],
+  "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+  },
+  "candidates": {
+    "meta-v2": {
+      "totals": {
+        "wins": 15,
+        "losses": 6,
+        "draws": 63,
+        "voids": 0
+      },
+      "matchups": {
+        "alpha_walking:pressure": {
+          "wins": 4,
+          "losses": 2,
+          "draws": 6,
+          "voids": 0,
+          "contact_bouts": 12
+        },
+        "alpha_walking:chase": {
+          "wins": 2,
+          "losses": 2,
+          "draws": 8,
+          "voids": 0,
+          "contact_bouts": 12
+        },
+        "velstand:counter": {
+          "wins": 2,
+          "losses": 0,
+          "draws": 10,
+          "voids": 0,
+          "contact_bouts": 12
+        },
+        "rookie-starter:file": {
+          "wins": 0,
+          "losses": 0,
+          "draws": 12,
+          "voids": 0,
+          "contact_bouts": 12
+        },
+        "my-first-sumo:file": {
+          "wins": 1,
+          "losses": 0,
+          "draws": 11,
+          "voids": 0,
+          "contact_bouts": 12
+        },
+        "trained-v1:file": {
+          "wins": 3,
+          "losses": 1,
+          "draws": 8,
+          "voids": 0,
+          "contact_bouts": 12
+        },
+        "smart-v3:file": {
+          "wins": 3,
+          "losses": 1,
+          "draws": 8,
+          "voids": 0,
+          "contact_bouts": 12
+        }
+      }
+    }
+  }
+}

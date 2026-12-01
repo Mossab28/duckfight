@@ -11,15 +11,16 @@ import onnx
 import onnxruntime as ort
 import torch
 from meta_env import (
+    EXPERT_NAMES,
     EXPERTS,
-    FEATURE_INDEX,
-    FEATURE_SCALE,
+    PPO_POLICY,
     WALKER,
     blended_command,
+    feature_layout,
     feature_vector,
 )
 from onnx import TensorProto, helper, numpy_helper
-from train_gate import Gate
+from train_gate import Gate, new_artifact
 
 
 class Graph:
@@ -160,18 +161,65 @@ def _expert_command(graph: Graph, fields: dict[int, str], expert, prefix: str):
     return op("Concat", forward, zero, turn, stem="command", axis=1)
 
 
+def _ppo_command(graph: Graph):
+    """Rebuild the evaluated PPO command head without duplicating its walker."""
+    model = onnx.load(PPO_POLICY)
+    values = {
+        initializer.name: numpy_helper.to_array(initializer)
+        for initializer in model.graph.initializer
+    }
+    x = graph.node(
+        "Gather",
+        [
+            "observation",
+            graph.const("ppo_feature_index", values["ppo/feat_idx"], np.int64),
+        ],
+        "ppo_feature_raw",
+        axis=1,
+    )
+    x = graph.node(
+        "Mul",
+        [x, graph.const("ppo_feature_scale", values["ppo/feat_scale"])],
+        "ppo_feature",
+    )
+    for index in range(3):
+        x = graph.node(
+            "Gemm",
+            [
+                x,
+                graph.const(f"ppo_w{index}", values[f"ppo/w{index}"]),
+                graph.const(f"ppo_b{index}", values[f"ppo/b{index}"]),
+            ],
+            f"ppo_fc{index}",
+        )
+        x = graph.node("Tanh", [x], f"ppo_tanh{index}")
+    scaled = graph.node(
+        "Mul", [x, graph.const("ppo_half", values["ppo/half"])], "ppo_scaled"
+    )
+    return graph.node(
+        "Add", [scaled, graph.const("ppo_mid", values["ppo/mid"])], "ppo_command"
+    )
+
+
 def export(checkpoint: Path, output: Path):
     if output.exists():
         raise FileExistsError(output)
     # The checkpoint is produced locally by train_gate and also contains numpy
     # normalisation arrays, so this is intentionally not a weights-only load.
     saved = torch.load(checkpoint, map_location="cpu", weights_only=False)
-    gate = Gate(hidden=int(saved["hidden"]))
+    input_dim = int(saved.get("input_dim", len(saved["feature_mean"])))
+    count = saved["state_dict"]["net.2.bias"].numel()
+    expert_names = tuple(expert["name"] for expert in saved["experts"])
+    if count not in (4, 5) or expert_names != EXPERT_NAMES[:count]:
+        raise ValueError(f"Unknown expert layout: {expert_names}")
+    gate = Gate(input_dim=input_dim, hidden=int(saved["hidden"]), experts=count)
     gate.load_state_dict(saved["state_dict"])
     gate.eval()
     mean = np.asarray(saved["feature_mean"], dtype=np.float32)
     std = np.asarray(saved["feature_std"], dtype=np.float32)
     temperature = float(saved["export_temperature"])
+    alternative_penalty = float(saved.get("alternative_penalty", 0.0))
+    feature_index, feature_scale = feature_layout(saved, input_dim)
 
     walker = onnx.load(WALKER, load_external_data=True)
     onnx.external_data_helper.convert_model_from_external_data(walker)
@@ -187,13 +235,13 @@ def export(checkpoint: Path, output: Path):
 
     feature_raw = graph.node(
         "Gather",
-        ["observation", graph.const("feature_index", FEATURE_INDEX, np.int64)],
+        ["observation", graph.const("feature_index", feature_index, np.int64)],
         "feature_raw",
         axis=1,
     )
     feature_scaled = graph.node(
         "Mul",
-        [feature_raw, graph.const("feature_scale", [FEATURE_SCALE])],
+        [feature_raw, graph.const("feature_scale", [feature_scale])],
         "feature_scaled",
     )
     normalized = graph.node(
@@ -222,8 +270,29 @@ def export(checkpoint: Path, output: Path):
         )
         if index < len(layers) - 1:
             x = graph.node("Tanh", [x], f"gate_tanh{index}")
+    if "alternative_penalty" in saved:
+        baseline_logit = graph.node(
+            "Gather",
+            [x, graph.const("baseline_logit_index", [0], np.int64)],
+            "baseline_logit",
+            axis=1,
+        )
+        x = graph.node("Sub", [x, baseline_logit], "gate_relative_logits")
+        x = graph.node(
+            "Add",
+            [
+                x,
+                graph.const(
+                    "alternative_penalty",
+                    [[0.0] + [-alternative_penalty] * (count - 1)],
+                ),
+            ],
+            "gate_penalized_logits",
+        )
     logits = graph.node(
-        "Div", [x, graph.const("temperature", [[temperature]])], "gate_scaled_logits"
+        "Div",
+        [x, graph.const("temperature", [[temperature]])],
+        "gate_scaled_logits",
     )
     weights = graph.node("Softmax", [logits], "gate_weights", axis=1)
 
@@ -236,9 +305,14 @@ def export(checkpoint: Path, output: Path):
         )
         for index in (61, 62, 63, 64, 67, 68, 69)
     }
+    expert_commands = [
+        _expert_command(graph, fields, expert, f"expert{index}")
+        for index, expert in enumerate(EXPERTS)
+    ]
+    if count > len(EXPERTS):
+        expert_commands.append(_ppo_command(graph))
     commands = []
-    for index, expert in enumerate(EXPERTS):
-        command = _expert_command(graph, fields, expert, f"expert{index}")
+    for index, command in enumerate(expert_commands):
         weight = graph.node(
             "Gather",
             [weights, graph.const(f"weight_index_{index}", [index], np.int64)],
@@ -284,17 +358,16 @@ def export(checkpoint: Path, output: Path):
         duckfight_contract="sumo_v1",
         commander="counterfactual_meta_gate",
         walking_policy=WALKER.name,
-        gate_experts=json.dumps([expert.name for expert in EXPERTS]),
+        gate_experts=json.dumps(expert_names),
         gate_temperature=str(temperature),
+        gate_alternative_penalty=str(alternative_penalty),
         gate_validation=json.dumps(saved.get("metrics", {}), sort_keys=True),
     )
     helper.set_model_props(walker, metadata)
     onnx.checker.check_model(walker)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    onnx.save(walker, output)
-
     # Verify both the neural gate and the scripted expert algebra after composition.
-    probe = onnx.load(output)
+    probe = onnx.ModelProto()
+    probe.CopyFrom(walker)
     probe.graph.output.append(
         helper.make_tensor_value_info(final_command, TensorProto.FLOAT, [1, 3])
     )
@@ -308,14 +381,19 @@ def export(checkpoint: Path, output: Path):
         obs[69] = rng.uniform(-0.1, 0.5)
         observed = session.run([final_command], {"observation": obs[None]})[0][0]
         with torch.no_grad():
-            features = (feature_vector(obs) - mean) / std
-            gate_logits = gate(torch.from_numpy(features)[None]) / temperature
+            features = (feature_vector(obs, feature_index, feature_scale) - mean) / std
+            gate_logits = gate(torch.from_numpy(features)[None])
+            if "alternative_penalty" in saved:
+                gate_logits = gate_logits - gate_logits[:, :1]
+                gate_logits[:, 1:] -= alternative_penalty
+            gate_logits = gate_logits / temperature
             gate_weights = torch.softmax(gate_logits, dim=1).numpy()[0]
         expected = blended_command(obs, gate_weights)
         worst = max(worst, float(np.max(np.abs(observed - expected))))
     if worst > 2e-5:
-        output.unlink(missing_ok=True)
         raise RuntimeError(f"ONNX command mismatch: {worst:.3e}")
+    with new_artifact(output) as stream:
+        onnx.save(walker, stream)
     print(f"{output} (max command diff {worst:.2e})")
     return output
 
