@@ -58,9 +58,15 @@ LEAGUE = [
 # a dominant timeout about as much as a win). Unset = legacy shaping (ppo-v1..v3).
 PBRS_GAMMA = float(os.environ["DUCK_PBRS"]) if os.environ.get("DUCK_PBRS") else None
 
+# DUCK_LEAGUE=kit: train against every policy the kit ships (both walkers x 5 tactics,
+# rookie-starter) plus smart-v3, instead of the default 7-opponent league.
+if os.environ.get("DUCK_LEAGUE", "") == "kit":
+    LEAGUE[:] = [(w, t) for w in ("alpha_walking.onnx", "velstand.onnx")
+                 for t in ("pressure", "counter", "chase", "retreat", "idle")]
+    LEAGUE += [("rookie-starter.onnx", "file"), ("smart-v3.onnx", "file")]
+
 # Extra frozen opponents (e.g. our own earlier PPO for self-play), comma-separated paths.
-import os as _os
-for _p in filter(None, _os.environ.get("DUCK_EXTRA_OPP", "").split(",")):
+for _p in filter(None, os.environ.get("DUCK_EXTRA_OPP", "").split(",")):
     LEAGUE.append((str(Path(_p).resolve()), "file"))
 
 

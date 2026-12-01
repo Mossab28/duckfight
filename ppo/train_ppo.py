@@ -101,7 +101,9 @@ def rollout_worker(conn, worker_id, league_weights, shaping, hold=5, timeout_pen
     from sumo_env import SumoEnv
 
     torch.set_num_threads(1)
-    env = SumoEnv(weights=league_weights, shaping=shaping, hold=hold, timeout_penalty=timeout_penalty)
+    radii = [float(x) for x in os.environ.get("DUCK_RADII", "0.5").split(",")]
+    env = SumoEnv(radius=radii[worker_id % len(radii)], weights=league_weights, shaping=shaping, hold=hold,
+                  timeout_penalty=timeout_penalty)
     env.rng = np.random.default_rng(1000 + worker_id + 100 * seed)
     rng = np.random.default_rng(2000 + worker_id + 100 * seed)
     obs = env.reset()
