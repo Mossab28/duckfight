@@ -1,0 +1,150 @@
+{
+ "seeds": [
+  301,
+  302,
+  303,
+  304,
+  305,
+  306
+ ],
+ "rows": [
+  {
+   "fighter": "ppo-v1-it176",
+   "opponent": "alpha_walking:pressure",
+   "W": 6,
+   "L": 2,
+   "D": 4,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v1-it176",
+   "opponent": "alpha_walking:chase",
+   "W": 7,
+   "L": 0,
+   "D": 5,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v1-it176",
+   "opponent": "velstand:counter",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v1-it176",
+   "opponent": "rookie-starter:file",
+   "W": 5,
+   "L": 0,
+   "D": 7,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v1-it176",
+   "opponent": "my-first-sumo:file",
+   "W": 9,
+   "L": 1,
+   "D": 2,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v1-it176",
+   "opponent": "trained-v1:file",
+   "W": 8,
+   "L": 1,
+   "D": 3,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v1-it176",
+   "opponent": "smart-v3:file",
+   "W": 3,
+   "L": 4,
+   "D": 5,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "bc",
+   "opponent": "alpha_walking:pressure",
+   "W": 1,
+   "L": 1,
+   "D": 10,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "bc",
+   "opponent": "alpha_walking:chase",
+   "W": 7,
+   "L": 1,
+   "D": 4,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "bc",
+   "opponent": "velstand:counter",
+   "W": 7,
+   "L": 0,
+   "D": 5,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "bc",
+   "opponent": "rookie-starter:file",
+   "W": 3,
+   "L": 1,
+   "D": 8,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "bc",
+   "opponent": "my-first-sumo:file",
+   "W": 3,
+   "L": 0,
+   "D": 9,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "bc",
+   "opponent": "trained-v1:file",
+   "W": 5,
+   "L": 0,
+   "D": 7,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "bc",
+   "opponent": "smart-v3:file",
+   "W": 1,
+   "L": 2,
+   "D": 9,
+   "V": 0,
+   "faults": 0
+  }
+ ],
+ "totals": {
+  "ppo-v1-it176": [
+   49,
+   8,
+   27
+  ],
+  "bc": [
+   27,
+   5,
+   52
+  ]
+ }
+}

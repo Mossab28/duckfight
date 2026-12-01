@@ -2,3 +2,8 @@ duckfight-sumo/
 .murmell-scratch/
 .murmell-uploads/
 __pycache__/
+ppo/.venv/
+ppo/runs/
+ppo/runs-*.log
+ppo/aws/bundle.b64
+ppo/results/*.log

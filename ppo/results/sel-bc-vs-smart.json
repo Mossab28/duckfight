@@ -1,0 +1,138 @@
+{
+ "seeds": [
+  301,
+  302,
+  303
+ ],
+ "rows": [
+  {
+   "fighter": "bc",
+   "opponent": "alpha_walking:pressure",
+   "W": 1,
+   "L": 1,
+   "D": 4,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "bc",
+   "opponent": "alpha_walking:chase",
+   "W": 3,
+   "L": 0,
+   "D": 3,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "bc",
+   "opponent": "velstand:counter",
+   "W": 3,
+   "L": 0,
+   "D": 3,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "bc",
+   "opponent": "rookie-starter:file",
+   "W": 2,
+   "L": 1,
+   "D": 3,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "bc",
+   "opponent": "my-first-sumo:file",
+   "W": 2,
+   "L": 0,
+   "D": 4,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "bc",
+   "opponent": "trained-v1:file",
+   "W": 3,
+   "L": 0,
+   "D": 3,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "bc",
+   "opponent": "smart-v3:file",
+   "W": 1,
+   "L": 0,
+   "D": 5,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "smart-v3",
+   "opponent": "alpha_walking:pressure",
+   "W": 1,
+   "L": 1,
+   "D": 4,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "smart-v3",
+   "opponent": "alpha_walking:chase",
+   "W": 1,
+   "L": 0,
+   "D": 5,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "smart-v3",
+   "opponent": "velstand:counter",
+   "W": 1,
+   "L": 0,
+   "D": 5,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "smart-v3",
+   "opponent": "rookie-starter:file",
+   "W": 0,
+   "L": 0,
+   "D": 6,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "smart-v3",
+   "opponent": "my-first-sumo:file",
+   "W": 3,
+   "L": 1,
+   "D": 2,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "smart-v3",
+   "opponent": "trained-v1:file",
+   "W": 4,
+   "L": 0,
+   "D": 2,
+   "V": 0,
+   "faults": 0
+  }
+ ],
+ "totals": {
+  "bc": [
+   15,
+   2,
+   25
+  ],
+  "smart-v3": [
+   10,
+   2,
+   24
+  ]
+ }
+}
