@@ -1,0 +1,1568 @@
+{
+ "evaluation_ring_radius_m": 0.5,
+ "round_time_s": 30,
+ "seeds": [
+  301,
+  302,
+  303,
+  304,
+  305,
+  306
+ ],
+ "opponents": 12,
+ "both_sides": true,
+ "training_radius_m": {
+  "G1-v3-kl-best": 0.5,
+  "G1-v3-kl-last": 0.5,
+  "G2-v3-nokl-best": 0.5,
+  "G2-v3-nokl-last": 0.5,
+  "ref-ppo-v3-ck1": 0.5,
+  "grpo-G1-v3-kl-it2": 0.5,
+  "grpo-G2-v3-nokl-it2": 0.5,
+  "ppo-v4a-it58": 0.5,
+  "ppo-v4b-it58": 0.5,
+  "grpo-G4-1m-shape-best": 1,
+  "grpo-G4-1m-shape-last": 1,
+  "grpo-G5-1m-kl-best": 1,
+  "grpo-G5-1m-kl-last": 1
+ },
+ "previously_published_source": "models/grpo/grpo-r05-301-306.json on develop at 26b42dc5b5ff619144645d9825938de83110500c",
+ "totals_WLD": {
+  "G1-v3-kl-best": [
+   117,
+   3,
+   24
+  ],
+  "G1-v3-kl-last": [
+   117,
+   7,
+   20
+  ],
+  "G2-v3-nokl-best": [
+   110,
+   2,
+   32
+  ],
+  "G2-v3-nokl-last": [
+   110,
+   2,
+   32
+  ],
+  "ref-ppo-v3-ck1": [
+   117,
+   4,
+   23
+  ],
+  "grpo-G1-v3-kl-it2": [
+   113,
+   5,
+   26
+  ],
+  "grpo-G2-v3-nokl-it2": [
+   110,
+   5,
+   29
+  ],
+  "ppo-v4a-it58": [
+   116,
+   6,
+   22
+  ],
+  "ppo-v4b-it58": [
+   109,
+   6,
+   29
+  ],
+  "grpo-G4-1m-shape-best": [
+   116,
+   5,
+   23
+  ],
+  "grpo-G4-1m-shape-last": [
+   112,
+   9,
+   23
+  ],
+  "grpo-G5-1m-kl-best": [
+   117,
+   3,
+   24
+  ],
+  "grpo-G5-1m-kl-last": [
+   115,
+   5,
+   24
+  ]
+ },
+ "per_opponent": [
+  {
+   "fighter": "G1-v3-kl-best",
+   "opponent": "alpha_walking:pressure",
+   "W": 5,
+   "L": 0,
+   "D": 7,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-best",
+   "opponent": "alpha_walking:counter",
+   "W": 11,
+   "L": 1,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-best",
+   "opponent": "alpha_walking:chase",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-best",
+   "opponent": "alpha_walking:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-best",
+   "opponent": "alpha_walking:idle",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-best",
+   "opponent": "velstand:pressure",
+   "W": 7,
+   "L": 1,
+   "D": 4,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-best",
+   "opponent": "velstand:counter",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-best",
+   "opponent": "velstand:chase",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-best",
+   "opponent": "velstand:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-best",
+   "opponent": "velstand:idle",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-best",
+   "opponent": "rookie-starter:file",
+   "W": 9,
+   "L": 0,
+   "D": 3,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-best",
+   "opponent": "smart-v3:file",
+   "W": 3,
+   "L": 1,
+   "D": 8,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-last",
+   "opponent": "alpha_walking:pressure",
+   "W": 6,
+   "L": 3,
+   "D": 3,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-last",
+   "opponent": "alpha_walking:counter",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-last",
+   "opponent": "alpha_walking:chase",
+   "W": 10,
+   "L": 0,
+   "D": 2,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-last",
+   "opponent": "alpha_walking:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-last",
+   "opponent": "alpha_walking:idle",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-last",
+   "opponent": "velstand:pressure",
+   "W": 8,
+   "L": 0,
+   "D": 4,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-last",
+   "opponent": "velstand:counter",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-last",
+   "opponent": "velstand:chase",
+   "W": 10,
+   "L": 1,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-last",
+   "opponent": "velstand:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-last",
+   "opponent": "velstand:idle",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-last",
+   "opponent": "rookie-starter:file",
+   "W": 8,
+   "L": 2,
+   "D": 2,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G1-v3-kl-last",
+   "opponent": "smart-v3:file",
+   "W": 5,
+   "L": 1,
+   "D": 6,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-best",
+   "opponent": "alpha_walking:pressure",
+   "W": 3,
+   "L": 0,
+   "D": 9,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-best",
+   "opponent": "alpha_walking:counter",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-best",
+   "opponent": "alpha_walking:chase",
+   "W": 8,
+   "L": 0,
+   "D": 4,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-best",
+   "opponent": "alpha_walking:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-best",
+   "opponent": "alpha_walking:idle",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-best",
+   "opponent": "velstand:pressure",
+   "W": 10,
+   "L": 0,
+   "D": 2,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-best",
+   "opponent": "velstand:counter",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-best",
+   "opponent": "velstand:chase",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-best",
+   "opponent": "velstand:retreat",
+   "W": 11,
+   "L": 1,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-best",
+   "opponent": "velstand:idle",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-best",
+   "opponent": "rookie-starter:file",
+   "W": 5,
+   "L": 1,
+   "D": 6,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-best",
+   "opponent": "smart-v3:file",
+   "W": 4,
+   "L": 0,
+   "D": 8,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-last",
+   "opponent": "alpha_walking:pressure",
+   "W": 3,
+   "L": 0,
+   "D": 9,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-last",
+   "opponent": "alpha_walking:counter",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-last",
+   "opponent": "alpha_walking:chase",
+   "W": 8,
+   "L": 0,
+   "D": 4,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-last",
+   "opponent": "alpha_walking:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-last",
+   "opponent": "alpha_walking:idle",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-last",
+   "opponent": "velstand:pressure",
+   "W": 10,
+   "L": 0,
+   "D": 2,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-last",
+   "opponent": "velstand:counter",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-last",
+   "opponent": "velstand:chase",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-last",
+   "opponent": "velstand:retreat",
+   "W": 11,
+   "L": 1,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-last",
+   "opponent": "velstand:idle",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-last",
+   "opponent": "rookie-starter:file",
+   "W": 5,
+   "L": 1,
+   "D": 6,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "G2-v3-nokl-last",
+   "opponent": "smart-v3:file",
+   "W": 4,
+   "L": 0,
+   "D": 8,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ref-ppo-v3-ck1",
+   "opponent": "alpha_walking:pressure",
+   "W": 2,
+   "L": 1,
+   "D": 9,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ref-ppo-v3-ck1",
+   "opponent": "alpha_walking:counter",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ref-ppo-v3-ck1",
+   "opponent": "alpha_walking:chase",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ref-ppo-v3-ck1",
+   "opponent": "alpha_walking:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ref-ppo-v3-ck1",
+   "opponent": "alpha_walking:idle",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ref-ppo-v3-ck1",
+   "opponent": "velstand:pressure",
+   "W": 8,
+   "L": 2,
+   "D": 2,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ref-ppo-v3-ck1",
+   "opponent": "velstand:counter",
+   "W": 10,
+   "L": 0,
+   "D": 2,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ref-ppo-v3-ck1",
+   "opponent": "velstand:chase",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ref-ppo-v3-ck1",
+   "opponent": "velstand:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ref-ppo-v3-ck1",
+   "opponent": "velstand:idle",
+   "W": 10,
+   "L": 0,
+   "D": 2,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ref-ppo-v3-ck1",
+   "opponent": "rookie-starter:file",
+   "W": 8,
+   "L": 0,
+   "D": 4,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ref-ppo-v3-ck1",
+   "opponent": "smart-v3:file",
+   "W": 7,
+   "L": 1,
+   "D": 4,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G1-v3-kl-it2",
+   "opponent": "alpha_walking:pressure",
+   "W": 6,
+   "L": 0,
+   "D": 6,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G1-v3-kl-it2",
+   "opponent": "alpha_walking:counter",
+   "W": 10,
+   "L": 1,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G1-v3-kl-it2",
+   "opponent": "alpha_walking:chase",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G1-v3-kl-it2",
+   "opponent": "alpha_walking:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G1-v3-kl-it2",
+   "opponent": "alpha_walking:idle",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G1-v3-kl-it2",
+   "opponent": "velstand:pressure",
+   "W": 6,
+   "L": 0,
+   "D": 6,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G1-v3-kl-it2",
+   "opponent": "velstand:counter",
+   "W": 9,
+   "L": 2,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G1-v3-kl-it2",
+   "opponent": "velstand:chase",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G1-v3-kl-it2",
+   "opponent": "velstand:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G1-v3-kl-it2",
+   "opponent": "velstand:idle",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G1-v3-kl-it2",
+   "opponent": "rookie-starter:file",
+   "W": 4,
+   "L": 2,
+   "D": 6,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G1-v3-kl-it2",
+   "opponent": "smart-v3:file",
+   "W": 7,
+   "L": 0,
+   "D": 5,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G2-v3-nokl-it2",
+   "opponent": "alpha_walking:pressure",
+   "W": 2,
+   "L": 2,
+   "D": 8,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G2-v3-nokl-it2",
+   "opponent": "alpha_walking:counter",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G2-v3-nokl-it2",
+   "opponent": "alpha_walking:chase",
+   "W": 10,
+   "L": 0,
+   "D": 2,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G2-v3-nokl-it2",
+   "opponent": "alpha_walking:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G2-v3-nokl-it2",
+   "opponent": "alpha_walking:idle",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G2-v3-nokl-it2",
+   "opponent": "velstand:pressure",
+   "W": 5,
+   "L": 0,
+   "D": 7,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G2-v3-nokl-it2",
+   "opponent": "velstand:counter",
+   "W": 10,
+   "L": 0,
+   "D": 2,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G2-v3-nokl-it2",
+   "opponent": "velstand:chase",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G2-v3-nokl-it2",
+   "opponent": "velstand:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G2-v3-nokl-it2",
+   "opponent": "velstand:idle",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G2-v3-nokl-it2",
+   "opponent": "rookie-starter:file",
+   "W": 7,
+   "L": 0,
+   "D": 5,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G2-v3-nokl-it2",
+   "opponent": "smart-v3:file",
+   "W": 4,
+   "L": 3,
+   "D": 5,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4a-it58",
+   "opponent": "alpha_walking:pressure",
+   "W": 5,
+   "L": 2,
+   "D": 5,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4a-it58",
+   "opponent": "alpha_walking:counter",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4a-it58",
+   "opponent": "alpha_walking:chase",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4a-it58",
+   "opponent": "alpha_walking:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4a-it58",
+   "opponent": "alpha_walking:idle",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4a-it58",
+   "opponent": "velstand:pressure",
+   "W": 5,
+   "L": 0,
+   "D": 7,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4a-it58",
+   "opponent": "velstand:counter",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4a-it58",
+   "opponent": "velstand:chase",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4a-it58",
+   "opponent": "velstand:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4a-it58",
+   "opponent": "velstand:idle",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4a-it58",
+   "opponent": "rookie-starter:file",
+   "W": 6,
+   "L": 1,
+   "D": 5,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4a-it58",
+   "opponent": "smart-v3:file",
+   "W": 7,
+   "L": 3,
+   "D": 2,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4b-it58",
+   "opponent": "alpha_walking:pressure",
+   "W": 3,
+   "L": 1,
+   "D": 8,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4b-it58",
+   "opponent": "alpha_walking:counter",
+   "W": 9,
+   "L": 1,
+   "D": 2,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4b-it58",
+   "opponent": "alpha_walking:chase",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4b-it58",
+   "opponent": "alpha_walking:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4b-it58",
+   "opponent": "alpha_walking:idle",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4b-it58",
+   "opponent": "velstand:pressure",
+   "W": 2,
+   "L": 1,
+   "D": 9,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4b-it58",
+   "opponent": "velstand:counter",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4b-it58",
+   "opponent": "velstand:chase",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4b-it58",
+   "opponent": "velstand:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4b-it58",
+   "opponent": "velstand:idle",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4b-it58",
+   "opponent": "rookie-starter:file",
+   "W": 8,
+   "L": 0,
+   "D": 4,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v4b-it58",
+   "opponent": "smart-v3:file",
+   "W": 5,
+   "L": 3,
+   "D": 4,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-best",
+   "opponent": "alpha_walking:pressure",
+   "W": 6,
+   "L": 1,
+   "D": 5,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-best",
+   "opponent": "alpha_walking:counter",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-best",
+   "opponent": "alpha_walking:chase",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-best",
+   "opponent": "alpha_walking:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-best",
+   "opponent": "alpha_walking:idle",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-best",
+   "opponent": "velstand:pressure",
+   "W": 7,
+   "L": 3,
+   "D": 2,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-best",
+   "opponent": "velstand:counter",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-best",
+   "opponent": "velstand:chase",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-best",
+   "opponent": "velstand:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-best",
+   "opponent": "velstand:idle",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-best",
+   "opponent": "rookie-starter:file",
+   "W": 6,
+   "L": 0,
+   "D": 6,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-best",
+   "opponent": "smart-v3:file",
+   "W": 3,
+   "L": 1,
+   "D": 8,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-last",
+   "opponent": "alpha_walking:pressure",
+   "W": 6,
+   "L": 2,
+   "D": 4,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-last",
+   "opponent": "alpha_walking:counter",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-last",
+   "opponent": "alpha_walking:chase",
+   "W": 8,
+   "L": 0,
+   "D": 4,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-last",
+   "opponent": "alpha_walking:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-last",
+   "opponent": "alpha_walking:idle",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-last",
+   "opponent": "velstand:pressure",
+   "W": 6,
+   "L": 2,
+   "D": 4,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-last",
+   "opponent": "velstand:counter",
+   "W": 11,
+   "L": 1,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-last",
+   "opponent": "velstand:chase",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-last",
+   "opponent": "velstand:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-last",
+   "opponent": "velstand:idle",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-last",
+   "opponent": "rookie-starter:file",
+   "W": 6,
+   "L": 1,
+   "D": 5,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G4-1m-shape-last",
+   "opponent": "smart-v3:file",
+   "W": 5,
+   "L": 3,
+   "D": 4,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-best",
+   "opponent": "alpha_walking:pressure",
+   "W": 5,
+   "L": 1,
+   "D": 6,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-best",
+   "opponent": "alpha_walking:counter",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-best",
+   "opponent": "alpha_walking:chase",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-best",
+   "opponent": "alpha_walking:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-best",
+   "opponent": "alpha_walking:idle",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-best",
+   "opponent": "velstand:pressure",
+   "W": 5,
+   "L": 1,
+   "D": 6,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-best",
+   "opponent": "velstand:counter",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-best",
+   "opponent": "velstand:chase",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-best",
+   "opponent": "velstand:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-best",
+   "opponent": "velstand:idle",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-best",
+   "opponent": "rookie-starter:file",
+   "W": 6,
+   "L": 1,
+   "D": 5,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-best",
+   "opponent": "smart-v3:file",
+   "W": 7,
+   "L": 0,
+   "D": 5,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-last",
+   "opponent": "alpha_walking:pressure",
+   "W": 4,
+   "L": 0,
+   "D": 8,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-last",
+   "opponent": "alpha_walking:counter",
+   "W": 11,
+   "L": 1,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-last",
+   "opponent": "alpha_walking:chase",
+   "W": 10,
+   "L": 1,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-last",
+   "opponent": "alpha_walking:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-last",
+   "opponent": "alpha_walking:idle",
+   "W": 11,
+   "L": 0,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-last",
+   "opponent": "velstand:pressure",
+   "W": 8,
+   "L": 0,
+   "D": 4,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-last",
+   "opponent": "velstand:counter",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-last",
+   "opponent": "velstand:chase",
+   "W": 10,
+   "L": 1,
+   "D": 1,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-last",
+   "opponent": "velstand:retreat",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-last",
+   "opponent": "velstand:idle",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-last",
+   "opponent": "rookie-starter:file",
+   "W": 5,
+   "L": 1,
+   "D": 6,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-last",
+   "opponent": "smart-v3:file",
+   "W": 8,
+   "L": 1,
+   "D": 3,
+   "V": 0,
+   "faults": 0
+  }
+ ],
+ "initial_faults_replayed": [
+  {
+   "fighter": "grpo-G2-v3-nokl-it2",
+   "opponent": "alpha_walking:counter",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 1
+  },
+  {
+   "fighter": "ppo-v4a-it58",
+   "opponent": "rookie-starter:file",
+   "W": 5,
+   "L": 2,
+   "D": 5,
+   "V": 0,
+   "faults": 1
+  },
+  {
+   "fighter": "ppo-v4b-it58",
+   "opponent": "alpha_walking:pressure",
+   "W": 4,
+   "L": 1,
+   "D": 7,
+   "V": 0,
+   "faults": 1
+  },
+  {
+   "fighter": "ppo-v4b-it58",
+   "opponent": "alpha_walking:chase",
+   "W": 10,
+   "L": 1,
+   "D": 1,
+   "V": 0,
+   "faults": 1
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-best",
+   "opponent": "rookie-starter:file",
+   "W": 7,
+   "L": 1,
+   "D": 4,
+   "V": 0,
+   "faults": 2
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-best",
+   "opponent": "smart-v3:file",
+   "W": 7,
+   "L": 0,
+   "D": 5,
+   "V": 0,
+   "faults": 1
+  },
+  {
+   "fighter": "grpo-G5-1m-kl-last",
+   "opponent": "alpha_walking:pressure",
+   "W": 3,
+   "L": 1,
+   "D": 8,
+   "V": 0,
+   "faults": 1
+  }
+ ]
+}
