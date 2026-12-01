@@ -10,6 +10,7 @@ are the kit's own ``Duel`` class.
 from __future__ import annotations
 
 import math
+import os
 from pathlib import Path
 
 import numpy as np
@@ -52,6 +53,11 @@ LEAGUE = [
     ("trained-v1.onnx", "file"),
     ("smart-v3.onnx", "file"),
 ]
+# DUCK_PBRS=<gamma>: shaping gamma*Phi' - Phi with Phi(terminal)=0, so shaping cannot
+# outweigh the win/loss signal (the legacy form telescopes to c*(Phi_T - Phi_0) and can pay
+# a dominant timeout about as much as a win). Unset = legacy shaping (ppo-v1..v3).
+PBRS_GAMMA = float(os.environ["DUCK_PBRS"]) if os.environ.get("DUCK_PBRS") else None
+
 # Extra frozen opponents (e.g. our own earlier PPO for self-play), comma-separated paths.
 import os as _os
 for _p in filter(None, _os.environ.get("DUCK_EXTRA_OPP", "").split(",")):
@@ -159,7 +165,12 @@ class SumoEnv:
             if verdict is not None:
                 break
         phi = self._potential()
-        reward = self.shaping * (phi - self.phi)
+        if PBRS_GAMMA is None:
+            reward = self.shaping * (phi - self.phi)
+        elif verdict is not None:  # proper potential-based shaping: Phi(terminal) = 0
+            reward = -self.shaping * self.phi
+        else:
+            reward = self.shaping * (PBRS_GAMMA * phi - self.phi)
         self.phi = phi
         info = {}
         if verdict is not None:
