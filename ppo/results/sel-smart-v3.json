@@ -1,0 +1,73 @@
+{
+ "seeds": [
+  301,
+  302,
+  303,
+  304,
+  305,
+  306
+ ],
+ "rows": [
+  {
+   "fighter": "smart-v3",
+   "opponent": "alpha_walking:pressure",
+   "W": 1,
+   "L": 2,
+   "D": 9,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "smart-v3",
+   "opponent": "alpha_walking:chase",
+   "W": 3,
+   "L": 1,
+   "D": 8,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "smart-v3",
+   "opponent": "velstand:counter",
+   "W": 3,
+   "L": 0,
+   "D": 9,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "smart-v3",
+   "opponent": "rookie-starter:file",
+   "W": 2,
+   "L": 0,
+   "D": 10,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "smart-v3",
+   "opponent": "my-first-sumo:file",
+   "W": 3,
+   "L": 1,
+   "D": 8,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "smart-v3",
+   "opponent": "trained-v1:file",
+   "W": 5,
+   "L": 0,
+   "D": 7,
+   "V": 0,
+   "faults": 0
+  }
+ ],
+ "totals": {
+  "smart-v3": [
+   17,
+   4,
+   51
+  ]
+ }
+}

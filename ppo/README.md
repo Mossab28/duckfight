@@ -30,7 +30,9 @@ Selection seeds 301-306, 0.5 m ring, 30 s, both sides, kit `evaluate`, 7-opponen
 
 | Fighter | W | L | D | Net | vs smart-v3 (W/L/D) |
 |---|---|---|---|---|---|
-| **PPO ppo-v1, iteration 176 (~23 min)** | **49** | 8 | 27 | **+41** | 3 / 4 / 5 |
+| **PPO ppo-v3 self-play, checkpoint 1 (~39 min)** | **54** | 3 | 27 | **+51** | **7 / 1 / 4** |
+| PPO ppo-v1, iteration 176 (~23 min) | 49 | 8 | 27 | +41 | 3 / 4 / 5 |
+| smart-v3 (6 other opponents only, 72 bouts) | 17 | 4 | 51 | +13 | — |
 | BC clone of smart-v3 (start point) | 27 | 5 | 52 | +22 | 1 / 2 / 9 |
 
 Per opponent for the PPO candidate: alpha pressure 6/2/4, alpha chase 7/0/5,
@@ -39,8 +41,14 @@ Raw reports: `results/sel-it176.json`, `results/sel-bc-vs-smart.json`; training 
 `results/logs/ppo-v1.jsonl`. Candidate file: `candidates/ppo-v1-it176.onnx`
 (sha256 `540a96ba…b94c`).
 
-Training continues (`ppo-v2`, resumed from iteration 224 after the canvas slept), and a
-4-config sweep is prepared for AWS (`aws/`).
+**ppo-v3 (self-play)**: started from it176, the frozen it176 ONNX is added as an 8th
+opponent (`DUCK_EXTRA_OPP=candidates/ppo-v1-it176.onnx`) and smart-v3 and it176 are
+sampled twice as often (`--boost 6:2,7:2`). Checkpoint 1 per opponent: alpha pressure 2/1/9,
+alpha chase 12/0/0, velstand 10/0/2, rookie 8/0/4, my-first-sumo 9/0/3, trained-v1 6/1/5,
+smart-v3 7/1/4; vs it176 2/2/8. Candidate file: `candidates/ppo-v3-ck1.onnx`
+(`validate --team` OK). Reports: `results/sel-v3-ck1*.json`, `results/sel-smart-v3.json`.
+
+A 4-config sweep is prepared for AWS (`aws/`).
 
 ## Reproduce
 

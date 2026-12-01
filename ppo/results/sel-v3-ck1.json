@@ -1,0 +1,82 @@
+{
+ "seeds": [
+  301,
+  302,
+  303,
+  304,
+  305,
+  306
+ ],
+ "rows": [
+  {
+   "fighter": "ppo-v3-ck1",
+   "opponent": "alpha_walking:pressure",
+   "W": 2,
+   "L": 1,
+   "D": 9,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v3-ck1",
+   "opponent": "alpha_walking:chase",
+   "W": 12,
+   "L": 0,
+   "D": 0,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v3-ck1",
+   "opponent": "velstand:counter",
+   "W": 10,
+   "L": 0,
+   "D": 2,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v3-ck1",
+   "opponent": "rookie-starter:file",
+   "W": 8,
+   "L": 0,
+   "D": 4,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v3-ck1",
+   "opponent": "my-first-sumo:file",
+   "W": 9,
+   "L": 0,
+   "D": 3,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v3-ck1",
+   "opponent": "trained-v1:file",
+   "W": 6,
+   "L": 1,
+   "D": 5,
+   "V": 0,
+   "faults": 0
+  },
+  {
+   "fighter": "ppo-v3-ck1",
+   "opponent": "smart-v3:file",
+   "W": 7,
+   "L": 1,
+   "D": 4,
+   "V": 0,
+   "faults": 0
+  }
+ ],
+ "totals": {
+  "ppo-v3-ck1": [
+   54,
+   3,
+   27
+  ]
+ }
+}

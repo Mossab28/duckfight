@@ -52,6 +52,10 @@ LEAGUE = [
     ("trained-v1.onnx", "file"),
     ("smart-v3.onnx", "file"),
 ]
+# Extra frozen opponents (e.g. our own earlier PPO for self-play), comma-separated paths.
+import os as _os
+for _p in filter(None, _os.environ.get("DUCK_EXTRA_OPP", "").split(",")):
+    LEAGUE.append((str(Path(_p).resolve()), "file"))
 
 
 def features(obs: np.ndarray, last_cmd: np.ndarray) -> np.ndarray:

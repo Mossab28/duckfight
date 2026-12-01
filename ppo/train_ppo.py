@@ -154,6 +154,7 @@ def main():
     p.add_argument("--timeout-penalty", type=float, default=0.1)
     p.add_argument("--init-std", type=float, default=None, help="reset exploration std after init")
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--boost", default="", help="extra sampling weight per league index, e.g. '6:2,7:2'")
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     from sumo_env import OBS_DIM, LEAGUE, ACT_LOW, ACT_HIGH
@@ -256,6 +257,9 @@ def main():
         games = stats.sum(1) + 1e-6
         score = (stats[:, 0] - stats[:, 1]) / games
         league_w = np.clip(1.0 - score, 0.3, 2.0)
+        for item in filter(None, a.boost.split(",")):
+            k, f = item.split(":")
+            league_w[int(k)] *= float(f)
         n_games = sum(len(b["results"]) for b in batches)
         W = sum(r == 1 for b in batches for _, r, _ in b["results"])
         L = sum(r == -1 for b in batches for _, r, _ in b["results"])
