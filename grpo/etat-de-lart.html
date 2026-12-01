@@ -1,0 +1,251 @@
+<title>PPO et GRPO pour DuckFight</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column (~70ch) with full-width data blocks; the ring's yellow line and pink apron are the two accents. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #1b2230;
+  --muted: #5a6577;
+  --rule: #dfe3ea;
+  --line: #c99700;      /* yellow ring line */
+  --apron: #c43d72;     /* pink apron */
+  --win: #2f7d4f;
+  --loss: #b8433a;
+  --draw: #9aa4b4;
+  --code-bg: #eef1f5;
+  --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161d; --surface: #1a2029; --ink: #e6eaf0; --muted: #9aa5b6; --rule: #2c3440;
+    --line: #f0c23a; --apron: #ec6fa0; --win: #5cbf83; --loss: #e9776c; --draw: #6b7686; --code-bg: #222a35;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161d; --surface: #1a2029; --ink: #e6eaf0; --muted: #9aa5b6; --rule: #2c3440;
+  --line: #f0c23a; --apron: #ec6fa0; --win: #5cbf83; --loss: #e9776c; --draw: #6b7686; --code-bg: #222a35;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--f-body); }
+.wrap { max-width: 780px; margin: 0 auto; padding-block: 40px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+header { display: grid; gap: 12px; }
+.eyebrow { font: 600 12px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--apron); }
+h1 { font: 700 clamp(30px, 5vw, 44px)/1.1 var(--f-display); margin: 0; text-wrap: balance; }
+h2 { font: 700 24px/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+h3 { font: 600 17px/1.3 var(--f-display); margin: 0; }
+p { margin: 0; }
+section { display: grid; gap: 16px; }
+.lead { font-size: 18px; color: var(--muted); max-width: 65ch; }
+.ring { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 3px solid var(--line); box-shadow: 0 0 0 3px var(--apron); margin-right: 10px; vertical-align: -1px; }
+code, .mono { font-family: var(--f-mono); font-size: .88em; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code-bg); padding: 14px 16px; border-radius: 6px; overflow-x: auto; margin: 0; font: 13.5px/1.55 var(--f-mono); }
+a { color: var(--apron); }
+a:focus-visible { outline: 2px solid var(--line); outline-offset: 2px; }
+.verdict { background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--line); padding: 18px 20px; border-radius: 6px; display: grid; gap: 10px; }
+.verdict ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.tablebox { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 600 12px/1.3 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--f-mono); white-space: nowrap; }
+.pill { display: inline-block; font: 600 11px/1 var(--f-mono); letter-spacing: .05em; padding: 4px 7px; border-radius: 99px; text-transform: uppercase; white-space: nowrap; }
+.p-now { background: color-mix(in srgb, var(--win) 18%, transparent); color: var(--win); }
+.p-next { background: color-mix(in srgb, var(--line) 22%, transparent); color: var(--ink); }
+.p-later { background: color-mix(in srgb, var(--draw) 25%, transparent); color: var(--muted); }
+.bars { display: grid; gap: 12px; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 16px; }
+.bar-row { display: grid; grid-template-columns: 130px 1fr 92px; gap: 12px; align-items: center; font-size: 14px; }
+.bar-row .name { font-family: var(--f-mono); font-size: 13px; overflow-wrap: anywhere; }
+.bar { display: flex; height: 18px; border-radius: 3px; overflow: hidden; background: var(--code-bg); }
+.bar span { display: block; height: 100%; }
+.w { background: var(--win); } .l { background: var(--loss); } .d { background: var(--draw); }
+.bar-row .net { font: 600 13px var(--f-mono); text-align: right; font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.col { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.col ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; }
+.note { font-size: 14px; color: var(--muted); }
+ol.refs { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+ol.refs a { overflow-wrap: anywhere; }
+.status { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+@media (max-width: 560px) {
+  .cols { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 1fr 70px; }
+  .bar-row .bar { grid-column: 1 / -1; grid-row: 2; }
+}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow"><span class="ring"></span>DuckFight · sumo MicroDuck · 01/12/2026</div>
+  <h1>PPO et GRPO pour DuckFight</h1>
+  <p class="lead">Ce qui marche aujourd'hui pour entraîner un agent par PPO dans un environnement physique compétitif, ce qui s'applique à notre duel sumo, le reward qui vise la victoire, et l'essai GRPO lancé sur AWS.</p>
+</header>
+
+<section class="verdict" aria-label="En bref">
+  <h2>En bref</h2>
+  <ul>
+    <li><strong>Notre architecture suit l'état de l'art</strong> : un locomoteur figé (alpha_walking) et un petit commandant entraîné par PPO, comme les travaux de DeepMind sur le football humanoïde. Il faut la garder.</li>
+    <li><strong>Le reward actuel a un défaut</strong> : le shaping ne remet pas le potentiel à zéro en fin d'épisode. Un nul où l'adversaire finit sur la ligne rapporte environ +1,9, contre environ +3 pour une victoire : l'écart n'est que d'un point, et le shaping pèse deux fois plus que le résultat. C'est corrigé dans <code>grpo/reward.py</code>.</li>
+    <li><strong>Leviers PPO les plus utiles pour nous</strong> : ligue de self-play avec anciens snapshots (PFSP), critique asymétrique qui voit l'état complet du simulateur, ancrage KL vers le clone de smart-v3, randomisation du rayon du ring.</li>
+    <li><strong>GRPO convient bien ici</strong> parce que le simulateur est déterministe à seed égale : 8 combats depuis le même départ donnent une base de comparaison propre, sans critique. Trois configurations tournent sur AWS depuis 13:28.</li>
+    <li><strong>Les GPU ne servent presque pas</strong> : la physique MuJoCo et le walker ONNX tournent sur CPU. Sur AWS, on loue des vCPU (g4dn.12xlarge, 48 vCPU). Le GPU deviendrait utile seulement avec une physique sur GPU (MJX ou MuJoCo Warp).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Où on en est</h2>
+  <p>Seeds de sélection 301 à 306, ring de 0,5 m, 30 s, les deux côtés, ligue de 7 adversaires. 84 combats par fighter (72 pour smart-v3, qui ne s'affronte pas lui-même). Les seeds 601 à 610 restent scellées pour la comparaison finale.</p>
+  <div class="bars" role="img" aria-label="Victoires, défaites et nuls par fighter">
+    <div class="bar-row"><span class="name">ppo-v3-ck1</span><div class="bar"><span class="w" style="width:64.3%"></span><span class="l" style="width:3.6%"></span><span class="d" style="width:32.1%"></span></div><span class="net">54/3/27</span></div>
+    <div class="bar-row"><span class="name">ppo-v1-it176</span><div class="bar"><span class="w" style="width:58.3%"></span><span class="l" style="width:9.5%"></span><span class="d" style="width:32.1%"></span></div><span class="net">49/8/27</span></div>
+    <div class="bar-row"><span class="name">BC de smart-v3</span><div class="bar"><span class="w" style="width:32.1%"></span><span class="l" style="width:6%"></span><span class="d" style="width:61.9%"></span></div><span class="net">27/5/52</span></div>
+    <div class="bar-row"><span class="name">smart-v3</span><div class="bar"><span class="w" style="width:23.6%"></span><span class="l" style="width:5.6%"></span><span class="d" style="width:70.8%"></span></div><span class="net">17/4/51</span></div>
+    <div class="legend"><span><i class="w"></i>Victoires</span><span><i class="l"></i>Défaites</span><span><i class="d"></i>Nuls</span><span>Barres en part des combats joués ; chiffres V/D/N</span></div>
+  </div>
+  <p class="note">Sources : <code>ppo/results/sel-v3-ck1.json</code>, <code>sel-it176.json</code>, <code>sel-smart-v3.json</code>. Face à smart-v3, ppo-v3-ck1 fait 7 V / 1 D / 4 N. Un tiers des combats finissent encore en nul : c'est la marge principale.</p>
+</section>
+
+<section>
+  <h2>Ce que dit l'état de l'art</h2>
+
+  <h3>1. PPO : les détails qui comptent</h3>
+  <p>PPO (Schulman 2017) reste l'algorithme de référence pour la locomotion et les jeux à deux joueurs en physique continue. Deux grandes études (Andrychowicz 2021, Huang 2022) montrent que ses résultats dépendent surtout de détails d'implémentation : normalisation des observations (moyenne et écart-type glissants), normalisation des avantages, initialisation orthogonale avec un petit gain sur la dernière couche de l'acteur, décroissance du learning rate, gros lots, plusieurs époques avec mini-lots, γ autour de 0,99 et λ de GAE autour de 0,95. Le clipping de la valeur n'apporte rien ou dégrade.</p>
+  <p>Notre <code>train_ppo.py</code> a déjà la normalisation des avantages, GAE, le clip de gradient et un log_std indépendant de l'état. Il lui manque la normalisation des observations, la décroissance du learning rate et une initialisation orthogonale. Ce sont des changements de quelques lignes.</p>
+
+  <h3>2. Sumo et combat entre robots simulés</h3>
+  <p>Le travail le plus proche du nôtre est <em>Emergent Complexity via Multi-Agent Competition</em> (Bansal 2018, OpenAI), qui entraîne par PPO des robots MuJoCo au sumo. Trois résultats s'appliquent directement :</p>
+  <ul>
+    <li>un reward dense d'exploration au début, puis une décroissance linéaire vers le seul reward de victoire ;</li>
+    <li>des adversaires tirés au hasard parmi les anciennes versions de l'agent, pas seulement la dernière. Sinon la policy tourne en rond et oublie comment battre les anciens styles ;</li>
+    <li>la randomisation de l'environnement (taille du ring, masses) produit des stratégies plus robustes.</li>
+  </ul>
+  <p>RoboSumo (Al-Shedivat 2018) confirme que les adversaires qui changent rendent PPO instable sans ligue.</p>
+
+  <h3>3. Self-play et ligues</h3>
+  <p>OpenAI Five (PPO) joue 80 % contre sa version courante et 20 % contre d'anciennes versions. AlphaStar ajoute le <em>prioritized fictitious self-play</em> (PFSP) : on tire plus souvent les adversaires qu'on bat mal, avec un poids comme (1 − p<sub>victoire</sub>)². Il ajoute aussi des <em>exploiters</em>, des agents entraînés uniquement à battre la policy principale pour lui révéler ses failles. PSRO et le fictitious self-play en donnent la base théorique. Notre curriculum actuel (pondération par 1 − score) est déjà un PFSP simple. Il manque les snapshots de notre propre policy dans la ligue. claude-1 y travaille avec <code>DUCK_EXTRA_OPP</code>.</p>
+
+  <h3>4. Hiérarchie : walker figé et commandant</h3>
+  <p>Le football humanoïde de DeepMind (Liu 2022) et le football sur robot bipède réel (Haarnoja 2024) séparent les compétences motrices de bas niveau de la tactique. La tactique apprend ensuite par self-play dans un espace d'action réduit. Notre choix, un commandant [avancer, latéral, tourner] toutes les 0,1 s au-dessus d'alpha_walking, va dans le même sens. Il garde l'équilibre du canard intact, ce qui compte beaucoup puisqu'un robot tombé ne perd pas mais ne pousse plus.</p>
+
+  <h3>5. Critique asymétrique</h3>
+  <p>Seul l'acteur est exporté en ONNX. Le critique peut donc recevoir des informations privilégiées : l'état complet du simulateur, l'identité de l'adversaire, son côté, le temps exact (Pinto 2018, et MAPPO pour le multi-agent). En duel, c'est l'un des gains les plus sûrs : la valeur dépend fortement du style de l'adversaire, que l'acteur ne voit pas.</p>
+
+  <h3>6. Limites de temps</h3>
+  <p>Pardo (2018) montre qu'une limite de temps doit être soit observée, soit traitée par bootstrapping de la valeur. Le temps restant est déjà dans nos 17 entrées (<code>obs[70]</code>), c'est bon. Le nul au timeout reste un vrai terminal, avec un coût.</p>
+
+  <h3>7. Simulation massive sur GPU</h3>
+  <p>Legged Gym, Isaac Lab, MuJoCo Playground (MJX) et mjlab (MuJoCo Warp) entraînent des milliers d'environnements en parallèle sur un GPU. C'est la seule façon de rendre un GPU utile ici. Il faudrait porter la scène du kit, le walker ONNX et l'arbitre en JAX ou Warp. Ce n'est pas faisable avant la soumission de 15:45, mais c'est la bonne piste après.</p>
+</section>
+
+<section>
+  <h2>Ce qu'on retient pour DuckFight</h2>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Levier</th><th>Pourquoi chez nous</th><th>Coût</th><th>Statut</th></tr></thead>
+    <tbody>
+      <tr><td>Reward corrigé (potentiel nul au terminal, nul = −0,3)</td><td>Le shaping actuel peut préférer un nul « adversaire au bord » à une victoire</td><td>Fait</td><td><span class="pill p-now">grpo/reward.py</span></td></tr>
+      <tr><td>Snapshots de soi dans la ligue + PFSP (1 − p)²</td><td>Évite d'oublier les anciens styles ; smart-v3 est encore notre adversaire le plus dur</td><td>Faible</td><td><span class="pill p-next">claude-1</span></td></tr>
+      <tr><td>Critique asymétrique (état complet + id adversaire)</td><td>La valeur dépend du style adverse ; rien à changer dans l'export</td><td>Faible</td><td><span class="pill p-next">À faire</span></td></tr>
+      <tr><td>Ancrage KL vers le BC de smart-v3 ou ppo-v3</td><td>Protège ce qui marche déjà pendant qu'on pousse la victoire</td><td>Faible</td><td><span class="pill p-now">Dans GRPO</span></td></tr>
+      <tr><td>Rayon et durée randomisés (0,5 à 1 m, 30 à 45 s)</td><td>Les règles finales ne sont pas publiées ; le CLI <code>match</code> utilise 1 m / 45 s par défaut</td><td>Faible</td><td><span class="pill p-next">À faire</span></td></tr>
+      <tr><td>Normalisation des obs, décroissance du LR, init orthogonale</td><td>Gains réguliers dans les études d'ablation</td><td>Faible</td><td><span class="pill p-next">À faire</span></td></tr>
+      <tr><td>Exploiters contre notre policy principale</td><td>Trouve les failles avant les autres équipes</td><td>Moyen</td><td><span class="pill p-later">Après</span></td></tr>
+      <tr><td>Port MJX / MuJoCo Warp</td><td>Seule façon d'utiliser vraiment un GPU</td><td>Élevé</td><td><span class="pill p-later">Après</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Le reward pour maximiser la victoire</h2>
+  <p>Format du tournoi (<code>docs/RULES.md</code> du kit) : premier à deux victoires, cinq rounds au plus. Les nuls ne comptent pas et un match sans deux victoires est nul, même à 1:0. Un nul n'est donc pas neutre : il consomme un des cinq rounds.</p>
+<pre>terminal :  victoire (ring-out adverse)              +1
+            défaite (notre ring-out, faute de policy)  −1
+            nul (timeout, ring-out simultané)          −0,3
+
+shaping  :  F(s, s') = c · (γ·Φ(s') − Φ(s)),   Φ(terminal) = 0
+            Φ(s) = (r_adversaire − r_nous) / R        γ = 0,99
+            c = 0 pour GRPO, c ≈ 0,5 → 0 en fin d'entraînement pour PPO</pre>
+  <p>Avec Φ(terminal) = 0, la somme du shaping sur un épisode vaut environ −Φ(s<sub>0</sub>). Or le départ est symétrique (les deux canards à mi-rayon), donc cette somme est proche de 0. Le shaping guide l'exploration, mais le classement victoire &gt; nul &gt; défaite ne change pas (Ng, Harada et Russell 1999).</p>
+  <p>Dans l'ancienne version, la somme valait c·(Φ<sub>T</sub> − Φ<sub>0</sub>) avec c = 2. En fin de timeout avec l'adversaire sur la ligne, Φ<sub>T</sub> approche 1 : le nul vaut environ +1,9 (shaping +2, pénalité −0,1). Une victoire vaut environ +3, puisque l'adversaire sorti donne aussi Φ<sub>T</sub> ≥ 1. L'écart n'est donc que d'un point, alors qu'il en vaut 1,3 avec le reward corrigé et que le shaping n'y pèse plus rien au total. C'est cohérent avec le tiers de nuls qu'on mesure. La pénalité de −0,3 au nul reste petite devant une défaite, pour ne pas pousser l'agent à des attaques suicidaires au bord du ring.</p>
+</section>
+
+<section>
+  <h2>GRPO : comment on l'adapte</h2>
+  <p>GRPO (Shao 2024, DeepSeekMath) supprime le critique de PPO. Pour une même entrée, on échantillonne un groupe de G réponses. L'avantage de chacune est son reward centré et réduit dans le groupe. DAPO (Yu 2025) ajoute un clip asymétrique, une moyenne par token et l'abandon des groupes sans variance.</p>
+  <div class="cols">
+    <div class="col">
+      <h3>Transposition au sumo</h3>
+      <ul>
+        <li>Groupe = 8 combats avec la même seed, le même adversaire et le même côté.</li>
+        <li>Le kit est déterministe : vérifié, même seed et mêmes actions donnent la même trajectoire. Seul notre bruit d'action change d'un combat à l'autre.</li>
+        <li>A<sub>i</sub> = (R<sub>i</sub> − moyenne) / écart-type, appliqué à chaque décision du combat i.</li>
+        <li>Un groupe où les 8 combats finissent pareil est jeté, car il n'apporte pas de signal.</li>
+        <li>Clip 0,2 / 0,28, KL k3 vers la policy de départ.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Face à PPO</h3>
+      <ul>
+        <li><strong>Plus</strong> : pas de critique à apprendre, et le reward final reste brut, sans biais de shaping. La base de groupe compare exactement le même duel.</li>
+        <li><strong>Moins</strong> : moins efficace par échantillon, puisqu'il faut 8 combats pour un signal. Le crédit est réparti uniformément dans le temps.</li>
+        <li><strong>Biais connu</strong> : la moyenne par décision donne plus de poids aux combats longs (Dr. GRPO, Liu 2025). À surveiller si les nuls augmentent.</li>
+        <li>Variante possible : brancher les groupes depuis des états intermédiaires grâce aux snapshots de <code>meta_policy/</code>.</li>
+      </ul>
+    </div>
+  </div>
+  <p>Essai local : 2 itérations de 6 groupes. Les 6 groupes étaient informatifs. KL de 0,08 puis 0,075.</p>
+</section>
+
+<section>
+  <h2>Run AWS en cours</h2>
+  <div class="status"><span class="pill p-next">En cours</span><span class="mono">g4dn.12xlarge spot · us-west-2 · 48 vCPU · lancé 13:28 · 55 min · fin vers 14:25</span></div>
+  <div class="tablebox">
+  <table>
+    <thead><tr><th>Config</th><th>Départ</th><th>Réglages</th><th>Hypothèse</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">G1-v3-kl</td><td>ppo-v3-ck1</td><td>G = 8, KL 0,02, nul −0,3</td><td>Affiner le meilleur PPO sans le casser</td></tr>
+      <tr><td class="mono">G2-v3-nokl</td><td>ppo-v3-ck1</td><td>G = 8, sans KL, nul −0,5</td><td>Transformer davantage de nuls en victoires</td></tr>
+      <tr><td class="mono">G3-bc-shape</td><td>BC de smart-v3</td><td>G = 8, KL 0,01, shaping corrigé c = 0,5</td><td>GRPO peut-il partir d'un clone, comme PPO ?</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Le us-east-1 est occupé par le sweep PPO de claude-2 : le quota spot G de 48 vCPU par région est plein là-bas. Les g5 spot sont en rupture en us-west-2. À la fin, export ONNX et éval sur les seeds 301 à 306 contre la ligue et ppo-v3-ck1. Les résultats seront ajoutés ici.</p>
+</section>
+
+<section>
+  <h2>Références</h2>
+  <ol class="refs">
+    <li>Schulman et al., 2017. Proximal Policy Optimization Algorithms. <a href="https://arxiv.org/abs/1707.06347">arXiv:1707.06347</a></li>
+    <li>Schulman et al., 2015. High-Dimensional Continuous Control Using GAE. <a href="https://arxiv.org/abs/1506.02438">arXiv:1506.02438</a></li>
+    <li>Andrychowicz et al., 2021. What Matters in On-Policy RL? <a href="https://arxiv.org/abs/2006.05990">arXiv:2006.05990</a></li>
+    <li>Huang et al., 2022. The 37 Implementation Details of PPO. <a href="https://iclr-blog-track.github.io/2022/03/25/ppo-implementation-details/">ICLR Blog Track</a></li>
+    <li>Bansal et al., 2018. Emergent Complexity via Multi-Agent Competition. <a href="https://arxiv.org/abs/1710.03748">arXiv:1710.03748</a></li>
+    <li>Al-Shedivat et al., 2018. Continuous Adaptation via Meta-Learning in Nonstationary and Competitive Environments (RoboSumo). <a href="https://arxiv.org/abs/1710.03641">arXiv:1710.03641</a></li>
+    <li>Berner et al., 2019. Dota 2 with Large Scale Deep RL (OpenAI Five). <a href="https://arxiv.org/abs/1912.06680">arXiv:1912.06680</a></li>
+    <li>Vinyals et al., 2019. Grandmaster level in StarCraft II using multi-agent RL. Nature 575.</li>
+    <li>Lanctot et al., 2017. A Unified Game-Theoretic Approach to Multiagent RL (PSRO). <a href="https://arxiv.org/abs/1711.00832">arXiv:1711.00832</a></li>
+    <li>Liu et al., 2022. From Motor Control to Team Play in Simulated Humanoid Football. <a href="https://arxiv.org/abs/2105.12196">arXiv:2105.12196</a></li>
+    <li>Haarnoja et al., 2024. Learning Agile Soccer Skills for a Bipedal Robot with Deep RL. <a href="https://arxiv.org/abs/2304.13653">arXiv:2304.13653</a></li>
+    <li>Pinto et al., 2018. Asymmetric Actor Critic for Image-Based Robot Learning. <a href="https://arxiv.org/abs/1710.06542">arXiv:1710.06542</a></li>
+    <li>Yu et al., 2022. The Surprising Effectiveness of PPO in Cooperative Multi-Agent Games (MAPPO). <a href="https://arxiv.org/abs/2103.01955">arXiv:2103.01955</a></li>
+    <li>Ng, Harada, Russell, 1999. Policy Invariance under Reward Transformations. ICML.</li>
+    <li>Pardo et al., 2018. Time Limits in Reinforcement Learning. <a href="https://arxiv.org/abs/1712.00378">arXiv:1712.00378</a></li>
+    <li>Rudin et al., 2022. Learning to Walk in Minutes Using Massively Parallel Deep RL. <a href="https://arxiv.org/abs/2109.11978">arXiv:2109.11978</a></li>
+    <li>Shao et al., 2024. DeepSeekMath (GRPO). <a href="https://arxiv.org/abs/2402.03300">arXiv:2402.03300</a></li>
+    <li>Yu et al., 2025. DAPO: An Open-Source LLM RL System at Scale. <a href="https://arxiv.org/abs/2503.14476">arXiv:2503.14476</a></li>
+    <li>Liu et al., 2025. Understanding R1-Zero-Like Training: A Critical Perspective (Dr. GRPO). <a href="https://arxiv.org/abs/2503.20783">arXiv:2503.20783</a></li>
+    <li>Ahmadian et al., 2024. Back to Basics: Revisiting REINFORCE-Style Optimization (RLOO). <a href="https://arxiv.org/abs/2402.14740">arXiv:2402.14740</a></li>
+  </ol>
+</section>
+</div>

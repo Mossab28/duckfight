@@ -1,0 +1,283 @@
+{
+ "radius": 0.5,
+ "seeds": "301-306",
+ "params": {
+  "near": 0.22,
+  "face_cos": -0.8,
+  "bearing": 0.35,
+  "still": 0.12,
+  "slide": 0.18,
+  "turn_gain": 1.5,
+  "tilt": 0.85,
+  "edge": 0.12,
+  "reach": 0.35
+ },
+ "table": {
+  "base": {
+   "alpha_walking:pressure": [
+    6,
+    2,
+    4
+   ],
+   "alpha_walking:counter": [
+    12,
+    0,
+    0
+   ],
+   "alpha_walking:chase": [
+    12,
+    0,
+    0
+   ],
+   "alpha_walking:retreat": [
+    11,
+    1,
+    0
+   ],
+   "alpha_walking:idle": [
+    12,
+    0,
+    0
+   ],
+   "velstand:pressure": [
+    4,
+    2,
+    6
+   ],
+   "velstand:counter": [
+    11,
+    1,
+    0
+   ],
+   "velstand:chase": [
+    11,
+    1,
+    0
+   ],
+   "velstand:retreat": [
+    11,
+    1,
+    0
+   ],
+   "velstand:idle": [
+    12,
+    0,
+    0
+   ],
+   "rookie-starter:file": [
+    9,
+    1,
+    2
+   ],
+   "smart-v3:file": [
+    5,
+    1,
+    6
+   ]
+  },
+  "angle": {
+   "alpha_walking:pressure": [
+    7,
+    1,
+    4
+   ],
+   "alpha_walking:counter": [
+    12,
+    0,
+    0
+   ],
+   "alpha_walking:chase": [
+    11,
+    0,
+    1
+   ],
+   "alpha_walking:retreat": [
+    11,
+    1,
+    0
+   ],
+   "alpha_walking:idle": [
+    11,
+    0,
+    1
+   ],
+   "velstand:pressure": [
+    5,
+    2,
+    5
+   ],
+   "velstand:counter": [
+    10,
+    1,
+    1
+   ],
+   "velstand:chase": [
+    10,
+    2,
+    0
+   ],
+   "velstand:retreat": [
+    11,
+    1,
+    0
+   ],
+   "velstand:idle": [
+    11,
+    0,
+    1
+   ],
+   "rookie-starter:file": [
+    7,
+    2,
+    3
+   ],
+   "smart-v3:file": [
+    7,
+    2,
+    3
+   ]
+  },
+  "open": {
+   "alpha_walking:pressure": [
+    3,
+    2,
+    7
+   ],
+   "alpha_walking:counter": [
+    11,
+    1,
+    0
+   ],
+   "alpha_walking:chase": [
+    12,
+    0,
+    0
+   ],
+   "alpha_walking:retreat": [
+    11,
+    1,
+    0
+   ],
+   "alpha_walking:idle": [
+    12,
+    0,
+    0
+   ],
+   "velstand:pressure": [
+    5,
+    2,
+    5
+   ],
+   "velstand:counter": [
+    12,
+    0,
+    0
+   ],
+   "velstand:chase": [
+    10,
+    2,
+    0
+   ],
+   "velstand:retreat": [
+    10,
+    2,
+    0
+   ],
+   "velstand:idle": [
+    12,
+    0,
+    0
+   ],
+   "rookie-starter:file": [
+    8,
+    0,
+    4
+   ],
+   "smart-v3:file": [
+    4,
+    2,
+    6
+   ]
+  },
+  "angle+open": {
+   "alpha_walking:pressure": [
+    4,
+    2,
+    6
+   ],
+   "alpha_walking:counter": [
+    11,
+    0,
+    1
+   ],
+   "alpha_walking:chase": [
+    11,
+    0,
+    1
+   ],
+   "alpha_walking:retreat": [
+    12,
+    0,
+    0
+   ],
+   "alpha_walking:idle": [
+    11,
+    0,
+    1
+   ],
+   "velstand:pressure": [
+    5,
+    2,
+    5
+   ],
+   "velstand:counter": [
+    9,
+    1,
+    2
+   ],
+   "velstand:chase": [
+    10,
+    2,
+    0
+   ],
+   "velstand:retreat": [
+    11,
+    1,
+    0
+   ],
+   "velstand:idle": [
+    11,
+    0,
+    1
+   ],
+   "rookie-starter:file": [
+    9,
+    1,
+    2
+   ],
+   "smart-v3:file": [
+    5,
+    3,
+    4
+   ]
+  }
+ },
+ "fires": {
+  "base": {
+   "open": 0,
+   "angle": 0
+  },
+  "angle": {
+   "open": 0,
+   "angle": 2114
+  },
+  "open": {
+   "open": 2262,
+   "angle": 0
+  },
+  "angle+open": {
+   "open": 2453,
+   "angle": 1480
+  }
+ }
+}
