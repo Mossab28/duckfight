@@ -1,0 +1,354 @@
+[
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "alpha_walking:pressure",
+  "radius": 0.5,
+  "W": 2,
+  "L": 1,
+  "D": 9
+ },
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "alpha_walking:counter",
+  "radius": 0.5,
+  "W": 12,
+  "L": 0,
+  "D": 0
+ },
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "alpha_walking:chase",
+  "radius": 0.5,
+  "W": 12,
+  "L": 0,
+  "D": 0
+ },
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "alpha_walking:retreat",
+  "radius": 0.5,
+  "W": 12,
+  "L": 0,
+  "D": 0
+ },
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "alpha_walking:idle",
+  "radius": 0.5,
+  "W": 12,
+  "L": 0,
+  "D": 0
+ },
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "velstand:pressure",
+  "radius": 0.5,
+  "W": 8,
+  "L": 2,
+  "D": 2
+ },
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "velstand:counter",
+  "radius": 0.5,
+  "W": 10,
+  "L": 0,
+  "D": 2
+ },
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "velstand:chase",
+  "radius": 0.5,
+  "W": 12,
+  "L": 0,
+  "D": 0
+ },
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "velstand:retreat",
+  "radius": 0.5,
+  "W": 12,
+  "L": 0,
+  "D": 0
+ },
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "velstand:idle",
+  "radius": 0.5,
+  "W": 10,
+  "L": 0,
+  "D": 2
+ },
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "rookie-starter:file",
+  "radius": 0.5,
+  "W": 8,
+  "L": 0,
+  "D": 4
+ },
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "alpha_walking:pressure",
+  "radius": 1.0,
+  "W": 1,
+  "L": 0,
+  "D": 11
+ },
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "alpha_walking:counter",
+  "radius": 1.0,
+  "W": 0,
+  "L": 0,
+  "D": 12
+ },
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "alpha_walking:chase",
+  "radius": 1.0,
+  "W": 0,
+  "L": 0,
+  "D": 12
+ },
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "alpha_walking:retreat",
+  "radius": 1.0,
+  "W": 12,
+  "L": 0,
+  "D": 0
+ },
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "alpha_walking:idle",
+  "radius": 1.0,
+  "W": 11,
+  "L": 0,
+  "D": 1
+ },
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "velstand:pressure",
+  "radius": 1.0,
+  "W": 0,
+  "L": 0,
+  "D": 12
+ },
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "velstand:counter",
+  "radius": 1.0,
+  "W": 0,
+  "L": 0,
+  "D": 12
+ },
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "velstand:chase",
+  "radius": 1.0,
+  "W": 0,
+  "L": 0,
+  "D": 12
+ },
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "velstand:retreat",
+  "radius": 1.0,
+  "W": 12,
+  "L": 0,
+  "D": 0
+ },
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "velstand:idle",
+  "radius": 1.0,
+  "W": 1,
+  "L": 0,
+  "D": 11
+ },
+ {
+  "fighter": "ppo-v3-ck1",
+  "opponent": "rookie-starter:file",
+  "radius": 1.0,
+  "W": 0,
+  "L": 1,
+  "D": 11
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "alpha_walking:pressure",
+  "radius": 0.5,
+  "W": 1,
+  "L": 2,
+  "D": 9
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "alpha_walking:counter",
+  "radius": 0.5,
+  "W": 2,
+  "L": 0,
+  "D": 10
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "alpha_walking:chase",
+  "radius": 0.5,
+  "W": 3,
+  "L": 1,
+  "D": 8
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "alpha_walking:retreat",
+  "radius": 0.5,
+  "W": 12,
+  "L": 0,
+  "D": 0
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "alpha_walking:idle",
+  "radius": 0.5,
+  "W": 10,
+  "L": 1,
+  "D": 1
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "velstand:pressure",
+  "radius": 0.5,
+  "W": 1,
+  "L": 2,
+  "D": 9
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "velstand:counter",
+  "radius": 0.5,
+  "W": 3,
+  "L": 0,
+  "D": 9
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "velstand:chase",
+  "radius": 0.5,
+  "W": 6,
+  "L": 0,
+  "D": 6
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "velstand:retreat",
+  "radius": 0.5,
+  "W": 12,
+  "L": 0,
+  "D": 0
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "velstand:idle",
+  "radius": 0.5,
+  "W": 8,
+  "L": 1,
+  "D": 3
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "rookie-starter:file",
+  "radius": 0.5,
+  "W": 2,
+  "L": 0,
+  "D": 10
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "alpha_walking:pressure",
+  "radius": 1.0,
+  "W": 0,
+  "L": 1,
+  "D": 11
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "alpha_walking:counter",
+  "radius": 1.0,
+  "W": 0,
+  "L": 0,
+  "D": 12
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "alpha_walking:chase",
+  "radius": 1.0,
+  "W": 0,
+  "L": 1,
+  "D": 11
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "alpha_walking:retreat",
+  "radius": 1.0,
+  "W": 12,
+  "L": 0,
+  "D": 0
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "alpha_walking:idle",
+  "radius": 1.0,
+  "W": 9,
+  "L": 0,
+  "D": 3
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "velstand:pressure",
+  "radius": 1.0,
+  "W": 0,
+  "L": 0,
+  "D": 12
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "velstand:counter",
+  "radius": 1.0,
+  "W": 0,
+  "L": 0,
+  "D": 12
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "velstand:chase",
+  "radius": 1.0,
+  "W": 1,
+  "L": 0,
+  "D": 11
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "velstand:retreat",
+  "radius": 1.0,
+  "W": 12,
+  "L": 0,
+  "D": 0
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "velstand:idle",
+  "radius": 1.0,
+  "W": 3,
+  "L": 0,
+  "D": 9
+ },
+ {
+  "fighter": "smart-v3",
+  "opponent": "rookie-starter:file",
+  "radius": 1.0,
+  "W": 0,
+  "L": 0,
+  "D": 12
+ }
+]
