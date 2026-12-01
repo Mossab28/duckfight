@@ -1,0 +1,197 @@
+{
+  "candidate": "attack-follow",
+  "opponent": "rookie-starter",
+  "radius": 1.0,
+  "report": {
+    "engine": "sumo-1",
+    "rules": {
+      "radius": 1.0,
+      "time_limit": 30.0,
+      "ringout_grace": 0.1,
+      "spawn_fraction": 0.5,
+      "settle": 0.0,
+      "wins_to_take_match": 1,
+      "max_rounds": 1
+    },
+    "model_sha256": "84b98efe85b2a4d85d03e7695a55f9707eeb59bf731786078a5647711a50ac61",
+    "seeds": [
+      755,
+      756,
+      757
+    ],
+    "policies": [
+      {
+        "name": "attack-follow",
+        "source": "attack-follow.onnx",
+        "sha256": "80ef60711021563b9845a1519784e36723f210f487593ace4a569c8ad8c811b7",
+        "contract": "sumo_v1",
+        "declared_tactic": null,
+        "action_scale": 1.0,
+        "metadata": {
+          "action_scale": "1.0",
+          "approach_base_sha256": "172d7e5ef7cfd88e396cfc6d1bf1d11e339f2c74cc24703dbc79fa8e38e683f2",
+          "approach_mode": "follow",
+          "command_names": "twist,head_pose,body_pose",
+          "commander": "ppo_mlp",
+          "commander_training": "{\"checkpoint\": \"ppo-v3-ck1.pt\", \"algo\": \"PPO, BC warm start from smart-v3\"}",
+          "default_joint_pos": "0.000,-0.087,-0.458,-0.005,0.453,0.349,0.349,0.000,0.000,0.000,0.087,0.458,0.005,-0.453",
+          "duckfight_contract": "sumo_v1",
+          "joint_damping": "0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000",
+          "joint_names": "left_hip_yaw,left_hip_roll,left_hip_pitch,left_knee,left_ankle,neck_pitch,head_pitch,head_yaw,head_roll,right_hip_yaw,right_hip_roll,right_hip_pitch,right_knee,right_ankle",
+          "joint_stiffness": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+          "observation_names": "base_ang_vel,projected_gravity,joint_pos,joint_vel,actions,command,head_command,body_command",
+          "run_path": "None",
+          "walking_policy": "alpha_walking.onnx"
+        },
+        "strategy": "autonomous"
+      },
+      {
+        "name": "rookie-starter",
+        "source": "rookie-starter.onnx",
+        "sha256": "3e5bbe562c54a2a191c090f9e5af6ee816cce5b3f291d261777ae994f9e38733",
+        "contract": "sumo_v1",
+        "declared_tactic": null,
+        "action_scale": 1.0,
+        "metadata": {
+          "action_scale": "1.0",
+          "command_names": "twist,head_pose,body_pose",
+          "commander": "scripted_example",
+          "commander_parameters": "{\"alignment_floor\": 0.0, \"edge_margin\": 0.12, \"speed\": 0.45, \"turn_gain\": 2.0, \"turn_limit\": 0.8}",
+          "default_joint_pos": "0.000,-0.087,-0.458,-0.005,0.453,0.349,0.349,0.000,0.000,0.000,0.087,0.458,0.005,-0.453",
+          "duckfight_contract": "sumo_v1",
+          "joint_damping": "0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000",
+          "joint_names": "left_hip_yaw,left_hip_roll,left_hip_pitch,left_knee,left_ankle,neck_pitch,head_pitch,head_yaw,head_roll,right_hip_yaw,right_hip_roll,right_hip_pitch,right_knee,right_ankle",
+          "joint_stiffness": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+          "observation_names": "base_ang_vel,projected_gravity,joint_pos,joint_vel,actions,command,head_command,body_command",
+          "run_path": "None",
+          "walking_policy": "alpha_walking.onnx"
+        },
+        "strategy": "autonomous"
+      }
+    ],
+    "bouts": [
+      {
+        "seed": 755,
+        "physics_seed": 2819840822,
+        "entrants_by_side": [
+          0,
+          1
+        ],
+        "winner": null,
+        "reason": "timeout",
+        "elapsed": 29.99999999999945,
+        "detail": null,
+        "metrics": {
+          "contact_seconds": 25.495,
+          "first_contact_s": 1.9050000000000011,
+          "physics_steps": 6000
+        }
+      },
+      {
+        "seed": 755,
+        "physics_seed": 2819840822,
+        "entrants_by_side": [
+          1,
+          0
+        ],
+        "winner": null,
+        "reason": "timeout",
+        "elapsed": 29.99999999999945,
+        "detail": null,
+        "metrics": {
+          "contact_seconds": 8.27,
+          "first_contact_s": 1.9300000000000013,
+          "physics_steps": 6000
+        }
+      },
+      {
+        "seed": 756,
+        "physics_seed": 955683374,
+        "entrants_by_side": [
+          0,
+          1
+        ],
+        "winner": null,
+        "reason": "timeout",
+        "elapsed": 29.99999999999945,
+        "detail": null,
+        "metrics": {
+          "contact_seconds": 0.9550000000000001,
+          "first_contact_s": 1.9200000000000013,
+          "physics_steps": 6000
+        }
+      },
+      {
+        "seed": 756,
+        "physics_seed": 955683374,
+        "entrants_by_side": [
+          1,
+          0
+        ],
+        "winner": 1,
+        "reason": "ringout",
+        "elapsed": 15.00499999999977,
+        "detail": null,
+        "metrics": {
+          "contact_seconds": 2.35,
+          "first_contact_s": 1.9300000000000013,
+          "physics_steps": 3001
+        }
+      },
+      {
+        "seed": 757,
+        "physics_seed": 1335547266,
+        "entrants_by_side": [
+          0,
+          1
+        ],
+        "winner": 0,
+        "reason": "ringout",
+        "elapsed": 27.434999999999505,
+        "detail": null,
+        "metrics": {
+          "contact_seconds": 5.34,
+          "first_contact_s": 1.8850000000000011,
+          "physics_steps": 5487
+        }
+      },
+      {
+        "seed": 757,
+        "physics_seed": 1335547266,
+        "entrants_by_side": [
+          1,
+          0
+        ],
+        "winner": null,
+        "reason": "timeout",
+        "elapsed": 29.99999999999945,
+        "detail": null,
+        "metrics": {
+          "contact_seconds": 15.55,
+          "first_contact_s": 1.9150000000000011,
+          "physics_steps": 6000
+        }
+      }
+    ],
+    "wins": [
+      1,
+      1
+    ],
+    "draws": 4,
+    "voids": 0,
+    "runtime": {
+      "python": "3.12.16",
+      "system": "Linux",
+      "machine": "x86_64",
+      "mujoco": "3.10.0",
+      "onnxruntime": "1.24.4",
+      "numpy": "2.4.1"
+    },
+    "win_rates": [
+      0.16666666666666666,
+      0.16666666666666666
+    ],
+    "contact_bouts": 6,
+    "implementation_sha256": "089b03a3f4b74595ffa1bb03cc815ecba9f09eefcb3f0bc7969b2d98d6c88d2d"
+  }
+}

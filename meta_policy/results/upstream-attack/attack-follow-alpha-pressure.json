@@ -1,0 +1,193 @@
+{
+  "candidate": "attack-follow",
+  "opponent": "alpha-pressure",
+  "radius": 1.0,
+  "report": {
+    "engine": "sumo-1",
+    "rules": {
+      "radius": 1.0,
+      "time_limit": 30.0,
+      "ringout_grace": 0.1,
+      "spawn_fraction": 0.5,
+      "settle": 0.0,
+      "wins_to_take_match": 1,
+      "max_rounds": 1
+    },
+    "model_sha256": "84b98efe85b2a4d85d03e7695a55f9707eeb59bf731786078a5647711a50ac61",
+    "seeds": [
+      755,
+      756,
+      757
+    ],
+    "policies": [
+      {
+        "name": "attack-follow",
+        "source": "attack-follow.onnx",
+        "sha256": "80ef60711021563b9845a1519784e36723f210f487593ace4a569c8ad8c811b7",
+        "contract": "sumo_v1",
+        "declared_tactic": null,
+        "action_scale": 1.0,
+        "metadata": {
+          "action_scale": "1.0",
+          "approach_base_sha256": "172d7e5ef7cfd88e396cfc6d1bf1d11e339f2c74cc24703dbc79fa8e38e683f2",
+          "approach_mode": "follow",
+          "command_names": "twist,head_pose,body_pose",
+          "commander": "ppo_mlp",
+          "commander_training": "{\"checkpoint\": \"ppo-v3-ck1.pt\", \"algo\": \"PPO, BC warm start from smart-v3\"}",
+          "default_joint_pos": "0.000,-0.087,-0.458,-0.005,0.453,0.349,0.349,0.000,0.000,0.000,0.087,0.458,0.005,-0.453",
+          "duckfight_contract": "sumo_v1",
+          "joint_damping": "0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000",
+          "joint_names": "left_hip_yaw,left_hip_roll,left_hip_pitch,left_knee,left_ankle,neck_pitch,head_pitch,head_yaw,head_roll,right_hip_yaw,right_hip_roll,right_hip_pitch,right_knee,right_ankle",
+          "joint_stiffness": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+          "observation_names": "base_ang_vel,projected_gravity,joint_pos,joint_vel,actions,command,head_command,body_command",
+          "run_path": "None",
+          "walking_policy": "alpha_walking.onnx"
+        },
+        "strategy": "autonomous"
+      },
+      {
+        "name": "alpha_walking",
+        "source": "alpha_walking.onnx",
+        "sha256": "e36332d383997d51401897734cd3e79cf5038406feddb18b4d57ecfb141daa6c",
+        "contract": "locomotion_v1",
+        "declared_tactic": null,
+        "action_scale": 1.0,
+        "metadata": {
+          "action_scale": "1.0",
+          "command_names": "twist,head_pose,body_pose",
+          "default_joint_pos": "0.000,-0.087,-0.458,-0.005,0.453,0.349,0.349,0.000,0.000,0.000,0.087,0.458,0.005,-0.453",
+          "joint_damping": "0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000",
+          "joint_names": "left_hip_yaw,left_hip_roll,left_hip_pitch,left_knee,left_ankle,neck_pitch,head_pitch,head_yaw,head_roll,right_hip_yaw,right_hip_roll,right_hip_pitch,right_knee,right_ankle",
+          "joint_stiffness": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+          "observation_names": "base_ang_vel,projected_gravity,joint_pos,joint_vel,actions,command,head_command,body_command",
+          "run_path": "None"
+        },
+        "strategy": "pressure"
+      }
+    ],
+    "bouts": [
+      {
+        "seed": 755,
+        "physics_seed": 2819840822,
+        "entrants_by_side": [
+          0,
+          1
+        ],
+        "winner": 0,
+        "reason": "ringout",
+        "elapsed": 20.684999999999647,
+        "detail": null,
+        "metrics": {
+          "contact_seconds": 5.515,
+          "first_contact_s": 1.7900000000000011,
+          "physics_steps": 4137
+        }
+      },
+      {
+        "seed": 755,
+        "physics_seed": 2819840822,
+        "entrants_by_side": [
+          1,
+          0
+        ],
+        "winner": null,
+        "reason": "timeout",
+        "elapsed": 29.99999999999945,
+        "detail": null,
+        "metrics": {
+          "contact_seconds": 2.69,
+          "first_contact_s": 1.8000000000000012,
+          "physics_steps": 6000
+        }
+      },
+      {
+        "seed": 756,
+        "physics_seed": 955683374,
+        "entrants_by_side": [
+          0,
+          1
+        ],
+        "winner": null,
+        "reason": "timeout",
+        "elapsed": 29.99999999999945,
+        "detail": null,
+        "metrics": {
+          "contact_seconds": 5.255,
+          "first_contact_s": 1.8000000000000012,
+          "physics_steps": 6000
+        }
+      },
+      {
+        "seed": 756,
+        "physics_seed": 955683374,
+        "entrants_by_side": [
+          1,
+          0
+        ],
+        "winner": null,
+        "reason": "timeout",
+        "elapsed": 29.99999999999945,
+        "detail": null,
+        "metrics": {
+          "contact_seconds": 7.505,
+          "first_contact_s": 1.805000000000001,
+          "physics_steps": 6000
+        }
+      },
+      {
+        "seed": 757,
+        "physics_seed": 1335547266,
+        "entrants_by_side": [
+          0,
+          1
+        ],
+        "winner": null,
+        "reason": "timeout",
+        "elapsed": 29.99999999999945,
+        "detail": null,
+        "metrics": {
+          "contact_seconds": 9.715,
+          "first_contact_s": 1.785000000000001,
+          "physics_steps": 6000
+        }
+      },
+      {
+        "seed": 757,
+        "physics_seed": 1335547266,
+        "entrants_by_side": [
+          1,
+          0
+        ],
+        "winner": null,
+        "reason": "timeout",
+        "elapsed": 29.99999999999945,
+        "detail": null,
+        "metrics": {
+          "contact_seconds": 9.24,
+          "first_contact_s": 1.795000000000001,
+          "physics_steps": 6000
+        }
+      }
+    ],
+    "wins": [
+      1,
+      0
+    ],
+    "draws": 5,
+    "voids": 0,
+    "runtime": {
+      "python": "3.12.16",
+      "system": "Linux",
+      "machine": "x86_64",
+      "mujoco": "3.10.0",
+      "onnxruntime": "1.24.4",
+      "numpy": "2.4.1"
+    },
+    "win_rates": [
+      0.16666666666666666,
+      0.0
+    ],
+    "contact_bouts": 6,
+    "implementation_sha256": "089b03a3f4b74595ffa1bb03cc815ecba9f09eefcb3f0bc7969b2d98d6c88d2d"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "selected": "attack-intercept.onnx",
+  "sha256": "7d42ac7acee362272e5a70a73e361e48eb85ea22ddf72e51d3da57b452c11660",
+  "kit_commit": "14c08608d6d3b361f910a9c4388375c18cce85f6",
+  "seeds": [755, 756, 757],
+  "sides": [0, 1],
+  "ring_radius_m": 1.0,
+  "time_limit_s": 30,
+  "opponents": ["alpha-pressure", "rookie-starter"],
+  "counts": {
+    "ppo-v3-ck1": {"wins": 0, "losses": 0, "draws": 12},
+    "attack-intercept": {"wins": 2, "losses": 0, "draws": 10},
+    "attack-follow": {"wins": 2, "losses": 1, "draws": 9}
+  },
+  "selection_reason": "Both variants won two development bouts. Intercept won on both sides against Rookie and gave up no ring-out."
+}

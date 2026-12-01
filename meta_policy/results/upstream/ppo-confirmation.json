@@ -1,0 +1,1112 @@
+{
+  "upstream_revision": "14c08608d6d3b361f910a9c4388375c18cce85f6",
+  "opponents": {
+    "alpha-pressure": "e36332d383997d51401897734cd3e79cf5038406feddb18b4d57ecfb141daa6c",
+    "velstand-counter": "ce894d30b3343036d499bfac1102bdaa58d59a21c1b58401ecb70fb6a2f63e0a",
+    "rookie-starter": "3e5bbe562c54a2a191c090f9e5af6ee816cce5b3f291d261777ae994f9e38733"
+  },
+  "matchups": [
+    {
+      "candidate": "ppo-v3-ck1",
+      "opponent": "alpha-pressure",
+      "radius": 0.5,
+      "report": {
+        "engine": "sumo-1",
+        "rules": {
+          "radius": 0.5,
+          "time_limit": 30.0,
+          "ringout_grace": 0.1,
+          "spawn_fraction": 0.5,
+          "settle": 0.0,
+          "wins_to_take_match": 1,
+          "max_rounds": 1
+        },
+        "model_sha256": "84b98efe85b2a4d85d03e7695a55f9707eeb59bf731786078a5647711a50ac61",
+        "seeds": [
+          761,
+          762,
+          763,
+          764,
+          765,
+          766,
+          767,
+          768
+        ],
+        "policies": [
+          {
+            "name": "ppo-v3-ck1",
+            "source": "ppo-v3-ck1.onnx",
+            "sha256": "172d7e5ef7cfd88e396cfc6d1bf1d11e339f2c74cc24703dbc79fa8e38e683f2",
+            "contract": "sumo_v1",
+            "declared_tactic": null,
+            "action_scale": 1.0,
+            "metadata": {
+              "action_scale": "1.0",
+              "command_names": "twist,head_pose,body_pose",
+              "commander": "ppo_mlp",
+              "commander_training": "{\"checkpoint\": \"ppo-v3-ck1.pt\", \"algo\": \"PPO, BC warm start from smart-v3\"}",
+              "default_joint_pos": "0.000,-0.087,-0.458,-0.005,0.453,0.349,0.349,0.000,0.000,0.000,0.087,0.458,0.005,-0.453",
+              "duckfight_contract": "sumo_v1",
+              "joint_damping": "0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000",
+              "joint_names": "left_hip_yaw,left_hip_roll,left_hip_pitch,left_knee,left_ankle,neck_pitch,head_pitch,head_yaw,head_roll,right_hip_yaw,right_hip_roll,right_hip_pitch,right_knee,right_ankle",
+              "joint_stiffness": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+              "observation_names": "base_ang_vel,projected_gravity,joint_pos,joint_vel,actions,command,head_command,body_command",
+              "run_path": "None",
+              "walking_policy": "alpha_walking.onnx"
+            },
+            "strategy": "autonomous"
+          },
+          {
+            "name": "alpha_walking",
+            "source": "alpha_walking.onnx",
+            "sha256": "e36332d383997d51401897734cd3e79cf5038406feddb18b4d57ecfb141daa6c",
+            "contract": "locomotion_v1",
+            "declared_tactic": null,
+            "action_scale": 1.0,
+            "metadata": {
+              "action_scale": "1.0",
+              "command_names": "twist,head_pose,body_pose",
+              "default_joint_pos": "0.000,-0.087,-0.458,-0.005,0.453,0.349,0.349,0.000,0.000,0.000,0.087,0.458,0.005,-0.453",
+              "joint_damping": "0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000",
+              "joint_names": "left_hip_yaw,left_hip_roll,left_hip_pitch,left_knee,left_ankle,neck_pitch,head_pitch,head_yaw,head_roll,right_hip_yaw,right_hip_roll,right_hip_pitch,right_knee,right_ankle",
+              "joint_stiffness": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+              "observation_names": "base_ang_vel,projected_gravity,joint_pos,joint_vel,actions,command,head_command,body_command",
+              "run_path": "None"
+            },
+            "strategy": "pressure"
+          }
+        ],
+        "bouts": [
+          {
+            "seed": 761,
+            "physics_seed": 3344615403,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 23.82499999999958,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 5.88,
+              "first_contact_s": 0.7150000000000003,
+              "physics_steps": 4765
+            }
+          },
+          {
+            "seed": 761,
+            "physics_seed": 3344615403,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": null,
+            "reason": "timeout",
+            "elapsed": 29.99999999999945,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 10.045,
+              "first_contact_s": 0.7050000000000003,
+              "physics_steps": 6000
+            }
+          },
+          {
+            "seed": 762,
+            "physics_seed": 3447861237,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": 1,
+            "reason": "ringout",
+            "elapsed": 14.46999999999978,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 10.41,
+              "first_contact_s": 0.8300000000000004,
+              "physics_steps": 2894
+            }
+          },
+          {
+            "seed": 762,
+            "physics_seed": 3447861237,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 16.494999999999738,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 3.9450000000000003,
+              "first_contact_s": 0.7500000000000003,
+              "physics_steps": 3299
+            }
+          },
+          {
+            "seed": 763,
+            "physics_seed": 1883120134,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 22.294999999999614,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 3.455,
+              "first_contact_s": 0.7200000000000003,
+              "physics_steps": 4459
+            }
+          },
+          {
+            "seed": 763,
+            "physics_seed": 1883120134,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 25.069999999999556,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 7.78,
+              "first_contact_s": 0.7200000000000003,
+              "physics_steps": 5014
+            }
+          },
+          {
+            "seed": 764,
+            "physics_seed": 3325168937,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": null,
+            "reason": "timeout",
+            "elapsed": 29.99999999999945,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 11.03,
+              "first_contact_s": 0.7350000000000003,
+              "physics_steps": 6000
+            }
+          },
+          {
+            "seed": 764,
+            "physics_seed": 3325168937,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 7.85999999999992,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 3.88,
+              "first_contact_s": 0.8400000000000004,
+              "physics_steps": 1572
+            }
+          },
+          {
+            "seed": 765,
+            "physics_seed": 1883778408,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": null,
+            "reason": "timeout",
+            "elapsed": 29.99999999999945,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 9.13,
+              "first_contact_s": 0.7350000000000003,
+              "physics_steps": 6000
+            }
+          },
+          {
+            "seed": 765,
+            "physics_seed": 1883778408,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": null,
+            "reason": "timeout",
+            "elapsed": 29.99999999999945,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 18.825,
+              "first_contact_s": 0.8400000000000004,
+              "physics_steps": 6000
+            }
+          },
+          {
+            "seed": 766,
+            "physics_seed": 738684847,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": 1,
+            "reason": "ringout",
+            "elapsed": 15.089999999999767,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 2.87,
+              "first_contact_s": 0.7200000000000003,
+              "physics_steps": 3018
+            }
+          },
+          {
+            "seed": 766,
+            "physics_seed": 738684847,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": 1,
+            "reason": "ringout",
+            "elapsed": 24.709999999999564,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 8.16,
+              "first_contact_s": 0.7250000000000003,
+              "physics_steps": 4942
+            }
+          },
+          {
+            "seed": 767,
+            "physics_seed": 595291683,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 12.039999999999832,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 3.83,
+              "first_contact_s": 0.7250000000000003,
+              "physics_steps": 2408
+            }
+          },
+          {
+            "seed": 767,
+            "physics_seed": 595291683,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": null,
+            "reason": "timeout",
+            "elapsed": 29.99999999999945,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 7.365,
+              "first_contact_s": 0.8350000000000004,
+              "physics_steps": 6000
+            }
+          },
+          {
+            "seed": 768,
+            "physics_seed": 3401533664,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": 1,
+            "reason": "ringout",
+            "elapsed": 7.014999999999938,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 1.735,
+              "first_contact_s": 0.7300000000000003,
+              "physics_steps": 1403
+            }
+          },
+          {
+            "seed": 768,
+            "physics_seed": 3401533664,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 14.634999999999778,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 4.195,
+              "first_contact_s": 0.7100000000000003,
+              "physics_steps": 2927
+            }
+          }
+        ],
+        "wins": [
+          7,
+          4
+        ],
+        "draws": 5,
+        "voids": 0,
+        "runtime": {
+          "python": "3.12.16",
+          "system": "Linux",
+          "machine": "x86_64",
+          "mujoco": "3.10.0",
+          "onnxruntime": "1.24.4",
+          "numpy": "2.4.1"
+        },
+        "win_rates": [
+          0.4375,
+          0.25
+        ],
+        "contact_bouts": 16,
+        "implementation_sha256": "089b03a3f4b74595ffa1bb03cc815ecba9f09eefcb3f0bc7969b2d98d6c88d2d"
+      }
+    },
+    {
+      "candidate": "ppo-v3-ck1",
+      "opponent": "velstand-counter",
+      "radius": 0.5,
+      "report": {
+        "engine": "sumo-1",
+        "rules": {
+          "radius": 0.5,
+          "time_limit": 30.0,
+          "ringout_grace": 0.1,
+          "spawn_fraction": 0.5,
+          "settle": 0.0,
+          "wins_to_take_match": 1,
+          "max_rounds": 1
+        },
+        "model_sha256": "84b98efe85b2a4d85d03e7695a55f9707eeb59bf731786078a5647711a50ac61",
+        "seeds": [
+          761,
+          762,
+          763,
+          764,
+          765,
+          766,
+          767,
+          768
+        ],
+        "policies": [
+          {
+            "name": "ppo-v3-ck1",
+            "source": "ppo-v3-ck1.onnx",
+            "sha256": "172d7e5ef7cfd88e396cfc6d1bf1d11e339f2c74cc24703dbc79fa8e38e683f2",
+            "contract": "sumo_v1",
+            "declared_tactic": null,
+            "action_scale": 1.0,
+            "metadata": {
+              "action_scale": "1.0",
+              "command_names": "twist,head_pose,body_pose",
+              "commander": "ppo_mlp",
+              "commander_training": "{\"checkpoint\": \"ppo-v3-ck1.pt\", \"algo\": \"PPO, BC warm start from smart-v3\"}",
+              "default_joint_pos": "0.000,-0.087,-0.458,-0.005,0.453,0.349,0.349,0.000,0.000,0.000,0.087,0.458,0.005,-0.453",
+              "duckfight_contract": "sumo_v1",
+              "joint_damping": "0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000",
+              "joint_names": "left_hip_yaw,left_hip_roll,left_hip_pitch,left_knee,left_ankle,neck_pitch,head_pitch,head_yaw,head_roll,right_hip_yaw,right_hip_roll,right_hip_pitch,right_knee,right_ankle",
+              "joint_stiffness": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+              "observation_names": "base_ang_vel,projected_gravity,joint_pos,joint_vel,actions,command,head_command,body_command",
+              "run_path": "None",
+              "walking_policy": "alpha_walking.onnx"
+            },
+            "strategy": "autonomous"
+          },
+          {
+            "name": "velstand",
+            "source": "velstand.onnx",
+            "sha256": "ce894d30b3343036d499bfac1102bdaa58d59a21c1b58401ecb70fb6a2f63e0a",
+            "contract": "locomotion_v1",
+            "declared_tactic": null,
+            "action_scale": 1.0,
+            "metadata": {
+              "action_scale": "1.0",
+              "command_names": "twist,head_pose,body_pose",
+              "default_joint_pos": "0.000,-0.087,-0.458,-0.005,0.453,0.349,0.349,0.000,0.000,0.000,0.087,0.458,0.005,-0.453",
+              "joint_damping": "0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000",
+              "joint_names": "left_hip_yaw,left_hip_roll,left_hip_pitch,left_knee,left_ankle,neck_pitch,head_pitch,head_yaw,head_roll,right_hip_yaw,right_hip_roll,right_hip_pitch,right_knee,right_ankle",
+              "joint_stiffness": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+              "observation_names": "base_ang_vel,projected_gravity,joint_pos,joint_vel,actions,command,head_command,body_command",
+              "run_path": "None"
+            },
+            "strategy": "counter"
+          }
+        ],
+        "bouts": [
+          {
+            "seed": 761,
+            "physics_seed": 3344615403,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 7.084999999999937,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 1.71,
+              "first_contact_s": 1.0000000000000004,
+              "physics_steps": 1417
+            }
+          },
+          {
+            "seed": 761,
+            "physics_seed": 3344615403,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 10.084999999999875,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 3.02,
+              "first_contact_s": 0.9850000000000005,
+              "physics_steps": 2017
+            }
+          },
+          {
+            "seed": 762,
+            "physics_seed": 3447861237,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 12.344999999999827,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 3.585,
+              "first_contact_s": 1.0050000000000003,
+              "physics_steps": 2469
+            }
+          },
+          {
+            "seed": 762,
+            "physics_seed": 3447861237,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 16.044999999999746,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 4.41,
+              "first_contact_s": 0.9900000000000005,
+              "physics_steps": 3209
+            }
+          },
+          {
+            "seed": 763,
+            "physics_seed": 1883120134,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 11.339999999999847,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 3.21,
+              "first_contact_s": 1.0000000000000004,
+              "physics_steps": 2268
+            }
+          },
+          {
+            "seed": 763,
+            "physics_seed": 1883120134,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 14.869999999999772,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 4.255,
+              "first_contact_s": 1.0150000000000003,
+              "physics_steps": 2974
+            }
+          },
+          {
+            "seed": 764,
+            "physics_seed": 3325168937,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 25.234999999999552,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 6.735,
+              "first_contact_s": 0.9900000000000005,
+              "physics_steps": 5047
+            }
+          },
+          {
+            "seed": 764,
+            "physics_seed": 3325168937,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 10.824999999999859,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 3.045,
+              "first_contact_s": 1.0100000000000005,
+              "physics_steps": 2165
+            }
+          },
+          {
+            "seed": 765,
+            "physics_seed": 1883778408,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 16.114999999999746,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 4.01,
+              "first_contact_s": 1.0150000000000003,
+              "physics_steps": 3223
+            }
+          },
+          {
+            "seed": 765,
+            "physics_seed": 1883778408,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 8.159999999999915,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 2.325,
+              "first_contact_s": 1.0150000000000003,
+              "physics_steps": 1632
+            }
+          },
+          {
+            "seed": 766,
+            "physics_seed": 738684847,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 7.804999999999922,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 2.265,
+              "first_contact_s": 0.9900000000000005,
+              "physics_steps": 1561
+            }
+          },
+          {
+            "seed": 766,
+            "physics_seed": 738684847,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 9.984999999999877,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 2.6350000000000002,
+              "first_contact_s": 1.0100000000000005,
+              "physics_steps": 1997
+            }
+          },
+          {
+            "seed": 767,
+            "physics_seed": 595291683,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": 1,
+            "reason": "ringout",
+            "elapsed": 12.994999999999813,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 3.47,
+              "first_contact_s": 0.9900000000000005,
+              "physics_steps": 2599
+            }
+          },
+          {
+            "seed": 767,
+            "physics_seed": 595291683,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 8.039999999999917,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 2.0100000000000002,
+              "first_contact_s": 1.0100000000000005,
+              "physics_steps": 1608
+            }
+          },
+          {
+            "seed": 768,
+            "physics_seed": 3401533664,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 7.729999999999923,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 2.2,
+              "first_contact_s": 1.0300000000000005,
+              "physics_steps": 1546
+            }
+          },
+          {
+            "seed": 768,
+            "physics_seed": 3401533664,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 6.999999999999939,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 1.695,
+              "first_contact_s": 0.9850000000000005,
+              "physics_steps": 1400
+            }
+          }
+        ],
+        "wins": [
+          15,
+          1
+        ],
+        "draws": 0,
+        "voids": 0,
+        "runtime": {
+          "python": "3.12.16",
+          "system": "Linux",
+          "machine": "x86_64",
+          "mujoco": "3.10.0",
+          "onnxruntime": "1.24.4",
+          "numpy": "2.4.1"
+        },
+        "win_rates": [
+          0.9375,
+          0.0625
+        ],
+        "contact_bouts": 16,
+        "implementation_sha256": "089b03a3f4b74595ffa1bb03cc815ecba9f09eefcb3f0bc7969b2d98d6c88d2d"
+      }
+    },
+    {
+      "candidate": "ppo-v3-ck1",
+      "opponent": "rookie-starter",
+      "radius": 0.5,
+      "report": {
+        "engine": "sumo-1",
+        "rules": {
+          "radius": 0.5,
+          "time_limit": 30.0,
+          "ringout_grace": 0.1,
+          "spawn_fraction": 0.5,
+          "settle": 0.0,
+          "wins_to_take_match": 1,
+          "max_rounds": 1
+        },
+        "model_sha256": "84b98efe85b2a4d85d03e7695a55f9707eeb59bf731786078a5647711a50ac61",
+        "seeds": [
+          761,
+          762,
+          763,
+          764,
+          765,
+          766,
+          767,
+          768
+        ],
+        "policies": [
+          {
+            "name": "ppo-v3-ck1",
+            "source": "ppo-v3-ck1.onnx",
+            "sha256": "172d7e5ef7cfd88e396cfc6d1bf1d11e339f2c74cc24703dbc79fa8e38e683f2",
+            "contract": "sumo_v1",
+            "declared_tactic": null,
+            "action_scale": 1.0,
+            "metadata": {
+              "action_scale": "1.0",
+              "command_names": "twist,head_pose,body_pose",
+              "commander": "ppo_mlp",
+              "commander_training": "{\"checkpoint\": \"ppo-v3-ck1.pt\", \"algo\": \"PPO, BC warm start from smart-v3\"}",
+              "default_joint_pos": "0.000,-0.087,-0.458,-0.005,0.453,0.349,0.349,0.000,0.000,0.000,0.087,0.458,0.005,-0.453",
+              "duckfight_contract": "sumo_v1",
+              "joint_damping": "0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000",
+              "joint_names": "left_hip_yaw,left_hip_roll,left_hip_pitch,left_knee,left_ankle,neck_pitch,head_pitch,head_yaw,head_roll,right_hip_yaw,right_hip_roll,right_hip_pitch,right_knee,right_ankle",
+              "joint_stiffness": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+              "observation_names": "base_ang_vel,projected_gravity,joint_pos,joint_vel,actions,command,head_command,body_command",
+              "run_path": "None",
+              "walking_policy": "alpha_walking.onnx"
+            },
+            "strategy": "autonomous"
+          },
+          {
+            "name": "rookie-starter",
+            "source": "rookie-starter.onnx",
+            "sha256": "3e5bbe562c54a2a191c090f9e5af6ee816cce5b3f291d261777ae994f9e38733",
+            "contract": "sumo_v1",
+            "declared_tactic": null,
+            "action_scale": 1.0,
+            "metadata": {
+              "action_scale": "1.0",
+              "command_names": "twist,head_pose,body_pose",
+              "commander": "scripted_example",
+              "commander_parameters": "{\"alignment_floor\": 0.0, \"edge_margin\": 0.12, \"speed\": 0.45, \"turn_gain\": 2.0, \"turn_limit\": 0.8}",
+              "default_joint_pos": "0.000,-0.087,-0.458,-0.005,0.453,0.349,0.349,0.000,0.000,0.000,0.087,0.458,0.005,-0.453",
+              "duckfight_contract": "sumo_v1",
+              "joint_damping": "0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000",
+              "joint_names": "left_hip_yaw,left_hip_roll,left_hip_pitch,left_knee,left_ankle,neck_pitch,head_pitch,head_yaw,head_roll,right_hip_yaw,right_hip_roll,right_hip_pitch,right_knee,right_ankle",
+              "joint_stiffness": "1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000",
+              "observation_names": "base_ang_vel,projected_gravity,joint_pos,joint_vel,actions,command,head_command,body_command",
+              "run_path": "None",
+              "walking_policy": "alpha_walking.onnx"
+            },
+            "strategy": "autonomous"
+          }
+        ],
+        "bouts": [
+          {
+            "seed": 761,
+            "physics_seed": 3344615403,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 27.739999999999498,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 8.72,
+              "first_contact_s": 0.7550000000000003,
+              "physics_steps": 5548
+            }
+          },
+          {
+            "seed": 761,
+            "physics_seed": 3344615403,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": 1,
+            "reason": "ringout",
+            "elapsed": 15.254999999999765,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 4.22,
+              "first_contact_s": 0.7400000000000003,
+              "physics_steps": 3051
+            }
+          },
+          {
+            "seed": 762,
+            "physics_seed": 3447861237,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 12.809999999999816,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 3.795,
+              "first_contact_s": 0.7800000000000004,
+              "physics_steps": 2562
+            }
+          },
+          {
+            "seed": 762,
+            "physics_seed": 3447861237,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 10.629999999999862,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 2.895,
+              "first_contact_s": 0.7850000000000004,
+              "physics_steps": 2126
+            }
+          },
+          {
+            "seed": 763,
+            "physics_seed": 1883120134,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 19.69499999999967,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 5.49,
+              "first_contact_s": 0.7550000000000003,
+              "physics_steps": 3939
+            }
+          },
+          {
+            "seed": 763,
+            "physics_seed": 1883120134,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 17.579999999999714,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 4.755,
+              "first_contact_s": 0.7500000000000003,
+              "physics_steps": 3516
+            }
+          },
+          {
+            "seed": 764,
+            "physics_seed": 3325168937,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": null,
+            "reason": "timeout",
+            "elapsed": 29.99999999999945,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 8.39,
+              "first_contact_s": 0.7750000000000004,
+              "physics_steps": 6000
+            }
+          },
+          {
+            "seed": 764,
+            "physics_seed": 3325168937,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": null,
+            "reason": "timeout",
+            "elapsed": 29.99999999999945,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 26.715,
+              "first_contact_s": 0.7650000000000003,
+              "physics_steps": 6000
+            }
+          },
+          {
+            "seed": 765,
+            "physics_seed": 1883778408,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 22.56999999999961,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 6.390000000000001,
+              "first_contact_s": 0.7700000000000004,
+              "physics_steps": 4514
+            }
+          },
+          {
+            "seed": 765,
+            "physics_seed": 1883778408,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 20.909999999999645,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 6.195,
+              "first_contact_s": 0.7800000000000004,
+              "physics_steps": 4182
+            }
+          },
+          {
+            "seed": 766,
+            "physics_seed": 738684847,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 21.66999999999963,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 6.095,
+              "first_contact_s": 0.7550000000000003,
+              "physics_steps": 4334
+            }
+          },
+          {
+            "seed": 766,
+            "physics_seed": 738684847,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": null,
+            "reason": "timeout",
+            "elapsed": 29.99999999999945,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 9.715,
+              "first_contact_s": 0.7700000000000004,
+              "physics_steps": 6000
+            }
+          },
+          {
+            "seed": 767,
+            "physics_seed": 595291683,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 18.049999999999706,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 4.815,
+              "first_contact_s": 0.7600000000000003,
+              "physics_steps": 3610
+            }
+          },
+          {
+            "seed": 767,
+            "physics_seed": 595291683,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 12.234999999999829,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 3.86,
+              "first_contact_s": 0.7700000000000004,
+              "physics_steps": 2447
+            }
+          },
+          {
+            "seed": 768,
+            "physics_seed": 3401533664,
+            "entrants_by_side": [
+              0,
+              1
+            ],
+            "winner": 0,
+            "reason": "ringout",
+            "elapsed": 13.11499999999981,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 3.565,
+              "first_contact_s": 0.7650000000000003,
+              "physics_steps": 2623
+            }
+          },
+          {
+            "seed": 768,
+            "physics_seed": 3401533664,
+            "entrants_by_side": [
+              1,
+              0
+            ],
+            "winner": null,
+            "reason": "timeout",
+            "elapsed": 29.99999999999945,
+            "detail": null,
+            "metrics": {
+              "contact_seconds": 10.8,
+              "first_contact_s": 0.7500000000000003,
+              "physics_steps": 6000
+            }
+          }
+        ],
+        "wins": [
+          11,
+          1
+        ],
+        "draws": 4,
+        "voids": 0,
+        "runtime": {
+          "python": "3.12.16",
+          "system": "Linux",
+          "machine": "x86_64",
+          "mujoco": "3.10.0",
+          "onnxruntime": "1.24.4",
+          "numpy": "2.4.1"
+        },
+        "win_rates": [
+          0.6875,
+          0.0625
+        ],
+        "contact_bouts": 16,
+        "implementation_sha256": "089b03a3f4b74595ffa1bb03cc815ecba9f09eefcb3f0bc7969b2d98d6c88d2d"
+      }
+    }
+  ]
+}

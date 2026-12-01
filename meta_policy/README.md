@@ -1,5 +1,35 @@
 # Méta-policy tactique
 
+## Battre les combattants du kit
+
+Le benchmark principal fige `picsoung/duckfight-sumo` au commit
+`14c08608d6d3b361f910a9c4388375c18cce85f6`. Il prend directement les trois
+ONNX versionnés, configure les deux marcheurs comme dans l'exhibition et
+reconstruit les exemples avec le composeur de ce commit. Le tutoriel CPU
+reproduit Rookie. Le guide du hackathon utilise aussi le nom
+`my-first-sumo`, avec des paramètres différents. Le benchmark joue également
+le composeur par défaut et les paramètres sélectionnés du pilote CPU publié.
+[Politiques livrées](https://github.com/picsoung/duckfight-sumo/blob/14c08608d6d3b361f910a9c4388375c18cce85f6/POLICIES.md) · [Guide du hackathon](https://github.com/picsoung/duckfight-sumo/blob/14c08608d6d3b361f910a9c4388375c18cce85f6/docs/HACKATHON.md) · [Pilote CPU](https://github.com/picsoung/duckfight-sumo/blob/14c08608d6d3b361f910a9c4388375c18cce85f6/training/PILOT_2026-11-25.md)
+
+Les deux divisions publiées de « Prise de bec » fixent un rayon de **0,5 m**,
+30 s par manche et une série au premier à deux victoires en cinq manches
+maximum. Le ring de 1 m sert de test supplémentaire sur le format de
+pratique. Les mesures locales tournent sur Linux x86-64. La compétition
+annonce Linux arm64. [Règlement des divisions](https://duckfight.club/api/club/public/events)
+
+Sur les seeds 721–728, à 0,5 m, le [PPO v3-ck1](results/upstream/ppo-v3-ck1.onnx)
+obtient **49 victoires, 10 défaites et 37 nuls** contre les six adversaires,
+avec un bilan positif contre chacun. Alpha/Pressure donne 4 / 3 / 9,
+Velstand/Counter 14 / 0 / 2 et Rookie 10 / 0 / 6. Le composeur par défaut
+donne 7 / 3 / 6, l'exemple du hackathon 4 / 1 / 11 et le pilote CPU publié
+10 / 3 / 3. Chaque triplet indique victoires, défaites et nuls du PPO. Les
+conditions de départ sont identiques pour les trois candidats mesurés.
+
+```bash
+python meta_policy/upstream_league.py --candidate ppo/candidates/ppo-v3-ck1.onnx \
+  --seeds 721 722 723 724 725 726 727 728 --output /tmp/duels-upstream.json
+```
+
 ## Résultats des matchs
 
 Chaque modèle affronte les sept mêmes adversaires des deux côtés, avec les

@@ -1,0 +1,110 @@
+{
+  "mode": "brace",
+  "opponent": [
+    "alpha_walking.onnx",
+    "pressure"
+  ],
+  "candidate_sha256": "7eea79800d3f34052456505b45993041857fa6bcfef12da2a6fd11f4f95c3690",
+  "opponent_sha256": "e36332d383997d51401897734cd3e79cf5038406feddb18b4d57ecfb141daa6c",
+  "signature": {
+    "engine": "sumo-1",
+    "implementation_sha256": "089b03a3f4b74595ffa1bb03cc815ecba9f09eefcb3f0bc7969b2d98d6c88d2d",
+    "model_sha256": "84b98efe85b2a4d85d03e7695a55f9707eeb59bf731786078a5647711a50ac61",
+    "runtime": {
+      "python": "3.12.16",
+      "system": "Linux",
+      "machine": "x86_64",
+      "mujoco": "3.10.0",
+      "onnxruntime": "1.24.4",
+      "numpy": "2.4.1"
+    }
+  },
+  "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+  },
+  "bouts": [
+    {
+      "opponent": "alpha_walking:pressure",
+      "seed": 751,
+      "physics_seed": 3889945859,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "alpha_walking:pressure",
+      "seed": 751,
+      "physics_seed": 3889945859,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "alpha_walking:pressure",
+      "seed": 752,
+      "physics_seed": 565387638,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "alpha_walking:pressure",
+      "seed": 752,
+      "physics_seed": 565387638,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "alpha_walking:pressure",
+      "seed": 753,
+      "physics_seed": 1324721529,
+      "side": 0,
+      "elapsed": 15.90999999999975,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "alpha_walking:pressure",
+      "seed": 753,
+      "physics_seed": 1324721529,
+      "side": 1,
+      "elapsed": 25.32999999999955,
+      "reason": "ringout",
+      "outcome": "L"
+    },
+    {
+      "opponent": "alpha_walking:pressure",
+      "seed": 754,
+      "physics_seed": 2950393328,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "alpha_walking:pressure",
+      "seed": 754,
+      "physics_seed": 2950393328,
+      "side": 1,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    }
+  ],
+  "WLD": [
+    1,
+    1,
+    6
+  ]
+}

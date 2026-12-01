@@ -1,0 +1,110 @@
+{
+  "mode": "sidestep",
+  "opponent": [
+    "velstand.onnx",
+    "counter"
+  ],
+  "candidate_sha256": "9110065464e7f188ae55cd81bf479f2619d14b65700e3317dda6df4e83cc4c54",
+  "opponent_sha256": "ce894d30b3343036d499bfac1102bdaa58d59a21c1b58401ecb70fb6a2f63e0a",
+  "signature": {
+    "engine": "sumo-1",
+    "implementation_sha256": "089b03a3f4b74595ffa1bb03cc815ecba9f09eefcb3f0bc7969b2d98d6c88d2d",
+    "model_sha256": "84b98efe85b2a4d85d03e7695a55f9707eeb59bf731786078a5647711a50ac61",
+    "runtime": {
+      "python": "3.12.16",
+      "system": "Linux",
+      "machine": "x86_64",
+      "mujoco": "3.10.0",
+      "onnxruntime": "1.24.4",
+      "numpy": "2.4.1"
+    }
+  },
+  "rules": {
+    "radius": 0.5,
+    "time_limit": 30.0,
+    "ringout_grace": 0.1,
+    "spawn_fraction": 0.5,
+    "settle": 0.0,
+    "wins_to_take_match": 1,
+    "max_rounds": 1
+  },
+  "bouts": [
+    {
+      "opponent": "velstand:counter",
+      "seed": 751,
+      "physics_seed": 3889945859,
+      "side": 0,
+      "elapsed": 20.049999999999663,
+      "reason": "ringout",
+      "outcome": "L"
+    },
+    {
+      "opponent": "velstand:counter",
+      "seed": 751,
+      "physics_seed": 3889945859,
+      "side": 1,
+      "elapsed": 14.02999999999979,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "velstand:counter",
+      "seed": 752,
+      "physics_seed": 565387638,
+      "side": 0,
+      "elapsed": 10.559999999999864,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "velstand:counter",
+      "seed": 752,
+      "physics_seed": 565387638,
+      "side": 1,
+      "elapsed": 7.214999999999934,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "velstand:counter",
+      "seed": 753,
+      "physics_seed": 1324721529,
+      "side": 0,
+      "elapsed": 21.08499999999964,
+      "reason": "ringout",
+      "outcome": "L"
+    },
+    {
+      "opponent": "velstand:counter",
+      "seed": 753,
+      "physics_seed": 1324721529,
+      "side": 1,
+      "elapsed": 11.27499999999985,
+      "reason": "ringout",
+      "outcome": "W"
+    },
+    {
+      "opponent": "velstand:counter",
+      "seed": 754,
+      "physics_seed": 2950393328,
+      "side": 0,
+      "elapsed": 29.99999999999945,
+      "reason": "timeout",
+      "outcome": "D"
+    },
+    {
+      "opponent": "velstand:counter",
+      "seed": 754,
+      "physics_seed": 2950393328,
+      "side": 1,
+      "elapsed": 12.414999999999825,
+      "reason": "ringout",
+      "outcome": "W"
+    }
+  ],
+  "WLD": [
+    5,
+    2,
+    1
+  ]
+}
